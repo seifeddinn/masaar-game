@@ -1,4 +1,4 @@
-const CACHE_NAME = 'masaar-v14';
+const CACHE_NAME = 'masaar-v15';
 const ASSETS = [
   'index.html',
   'questions.json',

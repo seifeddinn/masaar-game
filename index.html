@@ -64,6 +64,11 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     html { scroll-behavior: smooth; }
     button, .cat-btn, .option, .mobile-nav-btn {
       touch-action: manipulation;
@@ -106,7 +111,7 @@
 
     /* ─── TOP BAR ─── */
     header {
-      padding: calc(10px + env(safe-area-inset-top)) 22px 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 20px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -116,21 +121,22 @@
       z-index: 100;
       gap: 10px;
       flex-shrink: 0;
+      width: 100%;
     }
     .brand-wrap {
-      display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; min-width: 0;
     }
     .header-club-logo {
-      height: 36px; width: auto; object-fit: contain;
+      height: 36px; width: auto; object-fit: contain; flex-shrink: 0;
       filter: drop-shadow(0 2px 8px rgba(200,146,74,0.3));
       transition: transform 0.25s var(--ease);
     }
     .brand-wrap:hover .header-club-logo { transform: scale(1.06); }
-    .brand-titles { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-titles { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
     .logo {
       font-family: var(--serif);
       font-size: 18px;
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
       white-space: nowrap;
       background: linear-gradient(135deg, var(--gold-lt) 0%, var(--gold) 55%, var(--gold-deep) 100%);
       -webkit-background-clip: text;
@@ -140,11 +146,13 @@
     .logo .arabic { font-family: var(--arabic); font-size: 19px; font-weight: 700; letter-spacing: 0; }
     .club-header-sub {
       font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    .stats { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-    .stat-item { text-align: center; }
-    .stat-label { font-size: 9px; text-transform: uppercase; color: var(--muted); letter-spacing: 1px; margin-bottom: 2px; }
+    .stats { display: flex; gap: 10px; align-items: center; flex-wrap: nowrap; justify-content: flex-end; min-width: 0; }
+    header .ll-btn { width: 34px; height: 34px; flex-shrink: 0; }
+    .stat-item { text-align: center; flex-shrink: 0; }
+    .stat-label { font-size: 9px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.8px; margin-bottom: 2px; }
     .stat-val { font-family: var(--mono); color: var(--gold); font-size: 16px; font-weight: 600; line-height: 1; }
 
     .player-pill-header {
@@ -159,23 +167,28 @@
       color: var(--gold-lt);
       cursor: pointer;
       transition: 0.25s;
-      max-width: 170px;
+      max-width: 160px;
+      min-width: 0;
     }
     .player-pill-header:hover { border-color: var(--gold); background: var(--gold-dim); }
     .player-pill-header span.pname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 
     .lang-toggle {
       background: transparent; border: 1px solid var(--border); color: var(--muted);
-      padding: 5px 12px; border-radius: 20px; cursor: pointer; font-size: 11px;
-      font-family: var(--mono); letter-spacing: 0.5px; transition: 0.25s; white-space: nowrap;
+      padding: 5px 11px; border-radius: 20px; cursor: pointer; font-size: 11px;
+      font-family: var(--mono); letter-spacing: 0.5px; transition: 0.25s; white-space: nowrap; flex-shrink: 0;
     }
     .lang-toggle:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
 
     /* ─── MAIN CONTAINER ─── */
     main {
-      flex: 1; overflow-y: auto; overflow-x: hidden;
-      display: flex; flex-direction: column; align-items: center;
-      padding: 28px 16px 48px; position: relative;
+      flex: 1;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: block;
+      padding: clamp(14px, 3vh, 28px) 16px 44px;
+      position: relative;
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
     }
@@ -183,15 +196,19 @@
     .card {
       background: var(--card-bg);
       border-radius: var(--r);
-      width: 100%; max-width: 780px; padding: 36px 40px; margin: auto 0;
-      box-shadow: 0 40px 90px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.04) inset;
+      width: 100%;
+      max-width: 820px;
+      padding: 34px 38px;
+      margin: 0 auto;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04) inset;
       position: relative;
-      backdrop-filter: blur(40px) saturate(180%);
-      -webkit-backdrop-filter: blur(40px) saturate(180%);
+      overflow-x: hidden;
+      backdrop-filter: blur(32px) saturate(170%);
+      -webkit-backdrop-filter: blur(32px) saturate(170%);
       display: none;
-      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
       opacity: 0;
-      transform: translateY(18px) scale(0.98);
+      transform: translateY(14px) scale(0.985);
     }
     .card::before {
       content: ''; position: absolute; inset: 0; border-radius: var(--r); padding: 1px;
@@ -291,17 +308,19 @@
       font-size: 13px; font-weight: 700; color: var(--gold-lt); display: flex; align-items: center; gap: 8px;
     }
     .player-reg-form {
-      display: flex; gap: 8px; flex: 1; min-width: 240px; max-width: 440px;
+      display: flex; gap: 8px; flex: 1; min-width: 0; max-width: 440px; width: 100%;
     }
     .reg-input {
       flex: 1;
+      min-width: 0;
+      width: 100%;
       background: rgba(0, 0, 0, 0.28);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 14px;
       color: var(--cream);
       font-family: var(--sans);
-      font-size: 14px;
+      font-size: 15px;
       outline: none;
       transition: 0.25s;
     }
@@ -377,9 +396,9 @@
     }
 
     .featured-mix-row {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px;
     }
-    .cat-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+    .cat-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px; }
     .cat-btn {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 18px 12px; color: var(--cream); font-size: 14px; font-weight: 600; cursor: pointer;
@@ -450,9 +469,9 @@
     .timer-fill.danger { background: linear-gradient(90deg, #991b1b, var(--error), #fca5a5); box-shadow: 0 0 12px var(--error); }
     @keyframes pulseDanger { from { opacity: 1; } to { opacity: 0.55; } }
 
-    .q-text { font-family: var(--arabic); font-size: clamp(20px, 3.6vw, 27px); line-height: 1.6; text-align: center; margin-bottom: 24px; min-height: 76px; color: var(--cream); font-weight: 600; }
+    .q-text { font-family: var(--arabic); font-size: clamp(18px, 3.6vw, 26px); line-height: 1.6; text-align: center; margin-bottom: 22px; min-height: 52px; color: var(--cream); font-weight: 600; word-break: break-word; }
 
-    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .option {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 16px 18px; color: var(--cream); font-size: 16px;
@@ -538,9 +557,9 @@
     .lb-score { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--gold-lt); white-space: nowrap; }
 
     /* ─── STRENGTHS & WEAKNESSES PANEL ─── */
-    .sw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0; text-align: start; }
+    .sw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; text-align: start; }
     .sw-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; min-width: 0;
     }
     .sw-box.strengths { border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.04); }
     .sw-box.weaknesses { border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.04); }
@@ -552,18 +571,18 @@
     body.light-mode .sw-item { background: rgba(255,255,255,0.55); }
     .sw-practice-btn {
       background: var(--gold-dim); border: 1px solid var(--gold); color: var(--gold-lt);
-      border-radius: 8px; padding: 3px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+      border-radius: 8px; padding: 3px 10px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
 
     /* ─── RESULTS ─── */
     .res-score {
-      font-family: var(--serif); font-size: clamp(48px, 9vw, 72px); line-height: 1; margin: 10px 0;
+      font-family: var(--serif); font-size: clamp(44px, 9vw, 72px); line-height: 1; margin: 10px 0;
       background: linear-gradient(135deg, var(--cream), var(--gold-lt), var(--gold));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-    .res-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
-    .res-stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; }
-    .res-stat-val { font-family: var(--mono); font-size: 20px; color: var(--gold-lt); font-weight: 700; }
+    .res-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+    .res-stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 6px; text-align: center; min-width: 0; }
+    .res-stat-val { font-family: var(--mono); font-size: clamp(16px, 4vw, 20px); color: var(--gold-lt); font-weight: 700; }
     .res-stat-lbl { font-size: 10px; color: var(--muted); margin-top: 4px; }
 
     .ach-strip { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 18px; }
@@ -586,7 +605,7 @@
     .level-xp-fill { height: 100%; background: var(--gold); transition: width 0.8s var(--ease); }
 
     /* ─── STATS RADIAL ─── */
-    .stats-cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .stats-cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
     .radial-prog {
       width: 52px; height: 52px; border-radius: 50%;
       background: conic-gradient(var(--gold) var(--p, 0%), rgba(255,255,255,0.08) 0);
@@ -595,15 +614,16 @@
     .radial-prog::after { content: ''; position: absolute; inset: 4px; background: var(--bg2); border-radius: 50%; }
     .radial-val { position: relative; z-index: 1; font-family: var(--mono); font-size: 12px; color: var(--gold-lt); font-weight: 700; }
 
-    /* ─── MODAL FOR NAME REGISTRATION ─── */
+    /* ─── MODAL FOR NAME REGISTRATION & DEVELOPER ─── */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 1100; background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px;
+      backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
       background: var(--bg2); border: 1px solid var(--gold); border-radius: 22px;
-      padding: 28px 26px; width: 100%; max-width: 440px; text-align: center;
+      padding: 24px 20px; width: 100%; max-width: 440px; max-height: calc(100dvh - 28px);
+      overflow-y: auto; text-align: center;
       box-shadow: 0 30px 70px rgba(0,0,0,0.7), 0 0 35px var(--glow);
       animation: feedbackIn 0.3s var(--ease);
     }
@@ -614,9 +634,9 @@
     .card#game.streak-5 { box-shadow: 0 0 50px rgba(234,179,8,0.35); border-color: rgba(234,179,8,0.65); }
     .ultra-banner {
       position: absolute; top: 18%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
-      opacity: 0; pointer-events: none; z-index: 100; font-size: 28px; color: #fff;
+      opacity: 0; pointer-events: none; z-index: 100; font-size: clamp(18px, 5vw, 28px); color: #fff;
       text-shadow: 0 0 15px rgba(255,255,255,0.8), 0 0 30px rgba(255,69,0,0.8);
-      font-family: var(--serif); font-weight: bold; white-space: nowrap; transition: all 0.45s var(--ease);
+      font-family: var(--serif); font-weight: bold; white-space: normal; max-width: 90%; text-align: center; transition: all 0.45s var(--ease);
     }
     .ultra-banner.show { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
 
@@ -665,46 +685,65 @@
       .opt-key { display: none; }
     }
 
+    /* ─── TABLET & SMALL LAPTOP (681px - 1080px) ─── */
+    @media (max-width: 1080px) {
+      header { padding: calc(10px + env(safe-area-inset-top)) 14px 10px; gap: 8px; }
+      .stats { gap: 8px; }
+      .club-header-sub, .level-label, .level-xp-bar, .dev-btn span.dev-btn-txt { display: none; }
+      .player-pill-header { max-width: 130px; padding: 5px 10px; }
+      .card { padding: 28px 26px; }
+    }
+
+    /* ─── MOBILE (<= 680px) ─── */
     @media (max-width: 680px) {
-      header { padding: calc(8px + env(safe-area-inset-top)) 12px 8px; gap: 6px; }
-      .header-club-logo { height: 28px; }
-      .logo { font-size: 15px; letter-spacing: 0.5px; }
-      .logo .arabic { font-size: 16px; }
+      header { padding: calc(8px + env(safe-area-inset-top)) 10px 8px; gap: 6px; }
+      .header-club-logo { height: 26px; }
+      .brand-wrap { gap: 6px; }
+      .logo { font-size: 14px; letter-spacing: 0.3px; }
+      .logo .arabic { font-size: 15px; }
       [dir="rtl"] .logo-en-part { display: none; }
       [dir="ltr"] .logo .arabic { display: none; }
-      .club-header-sub { font-size: 9px; }
-      .stats { gap: 6px; flex-wrap: nowrap; }
+      .club-header-sub { display: none; }
+      .stats { gap: 5px; flex-wrap: nowrap; }
       #header-hi-stat, #level-badge, #header-lb-btn, #header-stats-btn, #dev-header-btn { display: none !important; }
-      .player-pill-header { max-width: 110px; padding: 5px 9px; font-size: 11px; }
-      .stat-val { font-size: 14px; }
-      .stat-label { font-size: 8px; }
-      .lang-toggle { padding: 4px 9px; font-size: 10px; }
+      .player-pill-header { max-width: 96px; padding: 4px 8px; font-size: 11px; gap: 4px; }
+      .stat-val { font-size: 13px; }
+      .stat-label { font-size: 7px; letter-spacing: 0; }
+      .lang-toggle { padding: 4px 8px; font-size: 10px; }
 
-      main { padding: 14px 10px calc(86px + env(safe-area-inset-bottom)); }
+      main { padding: 12px 10px calc(86px + env(safe-area-inset-bottom)); }
       body.in-game main { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 
       .card {
-        padding: 20px 14px;
-        border-radius: 20px;
+        padding: 18px 14px;
+        border-radius: 18px;
         backdrop-filter: blur(16px) saturate(150%);
         -webkit-backdrop-filter: blur(16px) saturate(150%);
       }
-      .intro-club-logo { height: 64px; }
-      .reg-input { font-size: 16px; padding: 11px 12px; }
-      .player-reg-form { min-width: 100%; }
+      .intro-club-logo { height: 60px; }
+      .intro-club-logo-wrap { padding: 10px 18px; }
+      .intro-subtitle { font-size: 18px; margin-bottom: 14px; }
+      .player-reg-card { padding: 12px 12px; margin-bottom: 14px; }
+      .player-reg-top { flex-direction: column; align-items: stretch; gap: 8px; }
+      .reg-input { font-size: 16px; padding: 10px 12px; }
 
-      .options-grid, .featured-mix-row, .sw-grid { grid-template-columns: 1fr; gap: 10px; }
-      .cat-buttons, .stats-cat-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .cat-btn { padding: 14px 10px; min-height: 96px; }
+      .options-grid, .featured-mix-row, .sw-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+      .cat-buttons, .stats-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .cat-btn { padding: 13px 8px; min-height: 92px; font-size: 13px; }
+      .topic-tab { padding: 7px 12px; font-size: 12px; }
 
-      .game-header { margin-bottom: 12px; }
-      .ll-btn { width: 44px !important; height: 44px !important; font-size: 17px; }
-      #theme-btn, #mute-btn { width: 32px !important; height: 32px !important; font-size: 13px; }
-      .option { min-height: 54px; padding: 14px 15px; font-size: 15px; }
-      #next-btn { width: 100%; justify-content: center; padding: 14px 20px; font-size: 15px; }
+      .game-header { margin-bottom: 12px; gap: 8px; }
+      .game-meta-left { flex: 1; min-width: 0; flex-wrap: wrap; gap: 6px; }
+      .lifelines { order: 3; width: 100%; justify-content: center; gap: 14px; padding-top: 2px; }
+      .game-header .ll-btn { width: 44px; height: 44px; font-size: 17px; }
+      #theme-btn, #mute-btn { width: 30px; height: 30px; font-size: 12px; }
+      .option { min-height: 52px; padding: 13px 14px; font-size: 15px; }
+      #next-btn { width: 100%; justify-content: center; padding: 13px 18px; font-size: 15px; }
 
-      .lb-row { grid-template-columns: 34px 1fr auto; gap: 8px; padding: 10px 12px; }
-      .toast { bottom: calc(82px + env(safe-area-inset-bottom)); }
+      .lb-row { grid-template-columns: 32px 1fr auto; gap: 8px; padding: 10px 10px; }
+      .lb-name { font-size: 14px; }
+      .lb-score { font-size: 14px; }
+      .toast { bottom: calc(82px + env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); text-align: center; }
       body.in-game .toast { bottom: calc(20px + env(safe-area-inset-bottom)); }
 
       .mobile-nav {
@@ -745,16 +784,281 @@
       }
     }
 
+    /* ─── EXTRA SMALL MOBILE (<= 380px) ─── */
+    @media (max-width: 380px) {
+      .player-pill-header { max-width: 74px; padding: 4px 6px; font-size: 10px; }
+      .header-club-logo { height: 22px; }
+      .logo .arabic { font-size: 14px; }
+      #theme-btn, #mute-btn { width: 28px !important; height: 28px !important; font-size: 11px; }
+      .lang-toggle { padding: 4px 6px; font-size: 9px; }
+      .res-stats { gap: 6px; }
+    }
+    @media (max-width: 340px) {
+      .cat-buttons, .stats-cat-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-height: 500px) {
+      #splash-screen { justify-content: flex-start; overflow-y: auto; }
+      .splash-stage { gap: 4px; margin: auto 0; }
+      .splash-logo { height: 42px; }
+      .splash-scene-svg { width: min(230px, 52vw); }
+      .splash-game-title { font-size: 26px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+      .splash-node { opacity: 1 !important; }
+      .splash-path-draw { stroke-dashoffset: 0 !important; }
+      .splash-loader-fill { width: 100% !important; }
+    }
+
+    /* ─── SPLASH SCREEN (MOUNT KASSAL & MASAAR PATH) ─── */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+      background:
+        radial-gradient(circle at 50% 38%, rgba(200,146,74,0.16) 0%, rgba(15,12,24,0.96) 52%, #050507 100%);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease), visibility 0.55s;
+      overflow: hidden;
+    }
+    body.light-mode #splash-screen {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(160,82,45,0.16) 0%, #f5ead4 68%, #ead9b8 100%);
+    }
+    #splash-screen.hide {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-skip {
+      position: absolute;
+      top: calc(16px + env(safe-area-inset-top));
+      inset-inline-end: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s;
+      z-index: 2;
+    }
+    .splash-skip:hover { color: var(--gold-lt); border-color: var(--gold); background: var(--gold-dim); }
+    .splash-stage {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .splash-club-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: splashFadeDown 0.75s var(--ease) both;
+    }
+    .splash-logo {
+      height: clamp(54px, 12vw, 76px);
+      width: auto;
+      filter: drop-shadow(0 6px 18px rgba(200,146,74,0.35));
+    }
+    .splash-club-name {
+      font-size: clamp(12px, 3vw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--gold-lt);
+      padding: 4px 14px;
+      border-radius: 20px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+    }
+    .splash-scene-svg {
+      width: min(350px, 86vw);
+      height: auto;
+      display: block;
+      margin: 2px auto;
+      overflow: visible;
+    }
+    .splash-path-draw {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawPathToPeak 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+    @keyframes drawPathToPeak {
+      to { stroke-dashoffset: 0; }
+    }
+    .splash-node { opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .splash-node.n1 { animation: nodeIgnite 0.45s var(--ease-back) 0.45s forwards; }
+    .splash-node.n2 { animation: nodeIgnite 0.45s var(--ease-back) 0.80s forwards; }
+    .splash-node.n3 { animation: nodeIgnite 0.45s var(--ease-back) 1.15s forwards; }
+    .splash-node.nsummit { animation: summitBloom 0.65s var(--ease-back) 1.45s forwards; }
+    @keyframes nodeIgnite {
+      from { opacity: 0; transform: scale(0.2); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes summitBloom {
+      0% { opacity: 0; transform: scale(0.2) rotate(-25deg); }
+      70% { opacity: 1; transform: scale(1.25) rotate(8deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes splashFadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes splashRiseUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .splash-game-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      animation: splashRiseUp 0.85s var(--ease) 0.75s both;
+    }
+    .splash-connector {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+    .splash-game-title {
+      font-family: var(--serif);
+      font-size: clamp(30px, 7vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(to right, var(--cream) 18%, var(--gold) 45%, var(--gold-lt) 65%, var(--cream) 88%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shineTitle 3.2s linear infinite;
+    }
+    .splash-tagline {
+      font-size: clamp(12px, 3.2vw, 14px);
+      color: var(--gold-lt);
+      font-weight: 600;
+      opacity: 0.9;
+    }
+    .splash-loader-track {
+      width: min(220px, 64vw);
+      height: 3px;
+      border-radius: 3px;
+      background: rgba(200,146,74,0.16);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .splash-loader-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-lt));
+      animation: splashProgress 2.65s var(--ease) 0.15s forwards;
+    }
+    @keyframes splashProgress {
+      to { width: 100%; }
     }
   </style>
 </head>
 <body dir="rtl">
+
+  <!-- CINEMATIC SPLASH SCREEN -->
+  <div id="splash-screen" role="dialog" aria-label="Splash Screen">
+    <button type="button" class="splash-skip" id="splash-skip-btn" onclick="hideSplash(true)">تخطي ✕</button>
+    <div class="splash-stage">
+      <div class="splash-club-row">
+        <img src="kassal-logo.png" alt="نادي كسال ميديا" class="splash-logo" />
+        <div class="splash-club-name" id="splash-club-name">نادي كسال ميديا · KASSAL MEDIA CLUB</div>
+      </div>
+
+      <svg class="splash-scene-svg" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="summitGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e8b96e" stop-opacity="0.48"/>
+            <stop offset="55%" stop-color="#c8924a" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#c8924a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="mountGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c8924a" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#141020" stop-opacity="0.06"/>
+          </linearGradient>
+          <linearGradient id="pathGold" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#9a6d2e"/>
+            <stop offset="50%" stop-color="#e8b96e"/>
+            <stop offset="100%" stop-color="#fff3d6"/>
+          </linearGradient>
+          <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2.6" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Summit Dawn Halo -->
+        <circle cx="180" cy="54" r="76" fill="url(#summitGlow)"/>
+
+        <!-- Mount Kassal Silhouette & Golden Ridges -->
+        <path d="M 28 128 L 106 72 L 136 94 L 180 28 L 222 86 L 252 64 L 332 128 Z" fill="url(#mountGrad)"/>
+        <path d="M 28 128 L 106 72 L 136 94 L 180 28 L 222 86 L 252 64 L 332 128" fill="none" stroke="rgba(232,185,110,0.65)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 180 28 L 172 68 L 194 94" fill="none" stroke="rgba(232,185,110,0.28)" stroke-width="1.3" stroke-linecap="round"/>
+
+        <!-- Base Dotted Guide Trail -->
+        <path d="M 180 184 C 115 170, 118 150, 198 136 C 254 126, 232 104, 166 94 C 128 88, 162 56, 180 31"
+              fill="none" stroke="rgba(200,146,74,0.2)" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+
+        <!-- Animated Path Climbing Toward Mount Kassal -->
+        <path class="splash-path-draw"
+              d="M 180 184 C 115 170, 118 150, 198 136 C 254 126, 232 104, 166 94 C 128 88, 162 56, 180 31"
+              fill="none" stroke="url(#pathGold)" stroke-width="3.2" stroke-linecap="round" filter="url(#softGlow)"/>
+
+        <!-- Milestone Knowledge Nodes -->
+        <g class="splash-node n1" filter="url(#softGlow)">
+          <circle cx="136" cy="162" r="4" fill="#e8b96e"/>
+          <circle cx="136" cy="162" r="8" fill="none" stroke="#e8b96e" stroke-opacity="0.35"/>
+        </g>
+        <g class="splash-node n2" filter="url(#softGlow)">
+          <circle cx="222" cy="126" r="4" fill="#e8b96e"/>
+          <circle cx="222" cy="126" r="8" fill="none" stroke="#e8b96e" stroke-opacity="0.35"/>
+        </g>
+        <g class="splash-node n3" filter="url(#softGlow)">
+          <circle cx="152" cy="84" r="4" fill="#fff0c8"/>
+          <circle cx="152" cy="84" r="8" fill="none" stroke="#e8b96e" stroke-opacity="0.4"/>
+        </g>
+        <g class="splash-node nsummit" filter="url(#softGlow)">
+          <polygon points="180,15 183.5,23.5 192.5,24 185.5,29.5 188,38.5 180,33.5 172,38.5 174.5,29.5 167.5,24 176.5,23.5" fill="#fff3d6"/>
+        </g>
+      </svg>
+
+      <div class="splash-game-lockup">
+        <div class="splash-connector" id="splash-connector">⛰️ مسار المعرفة نحو جبل كسال</div>
+        <div class="splash-game-title" id="splash-title">المسار · MASAAR</div>
+        <div class="splash-tagline" id="splash-tagline">ثبات الجبل · رحلتك نحو قمة المعرفة</div>
+      </div>
+
+      <div class="splash-loader-track"><div class="splash-loader-fill"></div></div>
+    </div>
+  </div>
 
   <canvas id="bg-canvas"></canvas>
   <div class="overlay"></div>
@@ -787,14 +1091,14 @@
         </div>
         <div class="level-xp-bar"><div class="level-xp-fill" id="level-xp-fill" style="width:0%"></div></div>
       </div>
-      <button class="ll-btn" id="header-lb-btn" onclick="showLeaderboard()" style="width:34px;height:34px;" title="لوحة المتصدرين">🏆</button>
-      <button class="ll-btn" id="header-stats-btn" onclick="showStats()" style="width:34px;height:34px;" title="نقاط القوة والضعف">📊</button>
-      <button class="ll-btn dev-btn" id="dev-header-btn" onclick="openDevModal()" style="height:34px;" title="حساب المطور">
+      <button class="ll-btn" id="header-lb-btn" onclick="showLeaderboard()" title="لوحة المتصدرين">🏆</button>
+      <button class="ll-btn" id="header-stats-btn" onclick="showStats()" title="نقاط القوة والضعف">📊</button>
+      <button class="ll-btn dev-btn" id="dev-header-btn" onclick="openDevModal()" title="حساب المطور">
         <span>&lt;/&gt;</span>
         <span class="dev-btn-txt" data-i18n="dev-btn">المطور</span>
       </button>
-      <button class="ll-btn" id="theme-btn" onclick="toggleTheme()" style="width:34px;height:34px;" title="المظهر">🌙</button>
-      <button class="ll-btn" id="mute-btn" onclick="toggleMute()" style="width:34px;height:34px;" title="الصوت">🔊</button>
+      <button class="ll-btn" id="theme-btn" onclick="toggleTheme()" title="المظهر">🌙</button>
+      <button class="ll-btn" id="mute-btn" onclick="toggleMute()" title="الصوت">🔊</button>
       <button class="lang-toggle" id="lang-btn" onclick="toggleLang()">English</button>
     </div>
   </header>
@@ -971,7 +1275,7 @@
           <button class="topic-tab" id="lb-tab-rounds" onclick="setLeaderboardMode('rounds', this)">📜 جميع الجولات</button>
         </div>
 
-        <div class="lb-table" id="lb-full-list" style="max-height: 360px; overflow-y: auto;"></div>
+        <div class="lb-table" id="lb-full-list" style="max-height: min(380px, 46dvh); overflow-y: auto;"></div>
 
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top: 24px;">
           <button class="btn-premium" onclick="returnToIntro()" data-i18n="back">العودة للرئيسية</button>
@@ -984,7 +1288,7 @@
     <div class="card" id="review">
       <div class="intro-content">
         <h1 class="intro-title" id="rev-title">REVIEW</h1>
-        <div id="review-list" style="max-height: 430px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;"></div>
+        <div id="review-list" style="max-height: min(430px, 52dvh); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;"></div>
         <button class="btn-premium" onclick="switchView('results')" id="btn-back-results">رجوع للنتائج</button>
       </div>
     </div>
@@ -1509,7 +1813,10 @@
     function applyLanguage() {
       document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
       document.documentElement.lang = currentLang;
-      document.getElementById('lang-btn').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+      const isNarrow = window.innerWidth <= 420;
+      document.getElementById('lang-btn').textContent = currentLang === 'ar'
+        ? (isNarrow ? 'EN' : 'English')
+        : (isNarrow ? 'ع' : 'العربية');
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
         if (locales[currentLang][key]) el.textContent = locales[currentLang][key];
@@ -1518,6 +1825,7 @@
       renderPlayerUI();
       renderIntroCategories();
       updateDevModalLanguage();
+      updateSplashLanguage();
       if (document.getElementById('stats').classList.contains('active')) renderStatsView();
       if (document.getElementById('leaderboard').classList.contains('active')) renderLeaderboardView();
     }
@@ -1583,7 +1891,14 @@
     let resizeDeb = null;
     window.addEventListener('resize', () => {
       clearTimeout(resizeDeb);
-      resizeDeb = setTimeout(() => { initCanvas(); renderIntroCategories(); }, 150);
+      resizeDeb = setTimeout(() => {
+        initCanvas();
+        renderIntroCategories();
+        const isNarrow = window.innerWidth <= 420;
+        document.getElementById('lang-btn').textContent = currentLang === 'ar'
+          ? (isNarrow ? 'EN' : 'English')
+          : (isNarrow ? 'ع' : 'العربية');
+      }, 150);
     });
     initCanvas();
     drawBg();
@@ -2580,7 +2895,7 @@
         }
       }
       container.innerHTML = `
-        <svg id="dev-qr-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="184" height="184" shape-rendering="crispEdges">
+        <svg id="dev-qr-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="184" height="184" style="width:min(184px, 46vw);height:auto;" shape-rendering="crispEdges">
           ${rects}
         </svg>
         <div class="qr-caption">t.me/Moh_lkh32</div>
@@ -2683,6 +2998,32 @@
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
+
+    // ─── SPLASH SCREEN CONTROLLER ───
+    let splashHidden = false;
+    function updateSplashLanguage() {
+      const isAr = currentLang === 'ar';
+      const skip = document.getElementById('splash-skip-btn');
+      if (!skip) return;
+      skip.textContent = isAr ? 'تخطي ✕' : 'Skip ✕';
+      document.getElementById('splash-club-name').textContent = isAr ? 'نادي كسال ميديا · KASSAL MEDIA CLUB' : 'Kassal Media Club · نادي كسال ميديا';
+      document.getElementById('splash-connector').textContent = isAr ? '⛰️ مسار المعرفة نحو جبل كسال' : '⛰️ The Path Toward Mount Kassal';
+      document.getElementById('splash-title').textContent = isAr ? 'المسار · MASAAR' : 'MASAAR · المسار';
+      document.getElementById('splash-tagline').textContent = isAr ? 'ثبات الجبل · رحلتك نحو قمة المعرفة' : 'Steadfast as the Mountain · Path to the Summit';
+    }
+
+    function hideSplash(withClick = false) {
+      if (splashHidden) return;
+      splashHidden = true;
+      if (withClick) AudioEngine.click();
+      const el = document.getElementById('splash-screen');
+      if (!el) return;
+      el.classList.add('hide');
+      setTimeout(() => { el.style.display = 'none'; }, 580);
+    }
+
+    updateSplashLanguage();
+    setTimeout(() => hideSplash(false), prefersReducedMotion ? 600 : 2900);
 
     loadData();
   </script>
