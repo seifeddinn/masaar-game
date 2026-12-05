@@ -797,26 +797,17 @@
       .cat-buttons, .stats-cat-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
-    @media (max-height: 500px) {
-      #splash-screen { justify-content: flex-start; overflow-y: auto; }
-      .splash-stage { gap: 4px; margin: auto 0; }
-      .splash-logo { height: 42px; }
-      .splash-scene-svg { width: min(230px, 52vw); }
-      .splash-game-title { font-size: 26px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .splash-node { opacity: 1 !important; }
-      .splash-path-draw { stroke-dashoffset: 0 !important; }
-      .splash-loader-fill { width: 100% !important; }
-    }
-
     /* ─── SPLASH SCREEN (MOUNT KASSAL & MASAAR PATH) ─── */
+    body.splash-active header,
+    body.splash-active main,
+    body.splash-active .mobile-nav {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    header, main, .mobile-nav {
+      transition: opacity 0.45s var(--ease);
+    }
     #splash-screen {
       position: fixed;
       inset: 0;
@@ -826,14 +817,18 @@
       align-items: center;
       justify-content: center;
       padding: calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
-      background:
-        radial-gradient(circle at 50% 38%, rgba(200,146,74,0.16) 0%, rgba(15,12,24,0.96) 52%, #050507 100%);
+      background-color: #050507;
+      background-image:
+        radial-gradient(circle at 50% 38%, rgba(200,146,74,0.18) 0%, rgba(200,146,74,0.03) 48%, transparent 72%),
+        linear-gradient(180deg, #120e1d 0%, #07060b 55%, #050507 100%);
       transition: opacity 0.55s var(--ease), transform 0.55s var(--ease), visibility 0.55s;
       overflow: hidden;
     }
     body.light-mode #splash-screen {
-      background:
-        radial-gradient(circle at 50% 38%, rgba(160,82,45,0.16) 0%, #f5ead4 68%, #ead9b8 100%);
+      background-color: #f5ead4;
+      background-image:
+        radial-gradient(circle at 50% 38%, rgba(160,82,45,0.16) 0%, transparent 65%),
+        linear-gradient(180deg, #fdf6e7 0%, #f5ead4 58%, #e9d7b5 100%);
     }
     #splash-screen.hide {
       opacity: 0;
@@ -977,9 +972,26 @@
     @keyframes splashProgress {
       to { width: 100%; }
     }
+    @media (max-height: 500px) {
+      #splash-screen { justify-content: flex-start; overflow-y: auto; }
+      .splash-stage { gap: 4px; margin: auto 0; }
+      .splash-logo { height: 42px; }
+      .splash-scene-svg { width: min(230px, 52vw); }
+      .splash-game-title { font-size: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .splash-node { opacity: 1 !important; }
+      .splash-path-draw { stroke-dashoffset: 0 !important; }
+      .splash-loader-fill { width: 100% !important; }
+    }
   </style>
 </head>
-<body dir="rtl">
+<body dir="rtl" class="splash-active">
 
   <!-- CINEMATIC SPLASH SCREEN -->
   <div id="splash-screen" role="dialog" aria-label="Splash Screen">
@@ -3016,6 +3028,7 @@
       if (splashHidden) return;
       splashHidden = true;
       if (withClick) AudioEngine.click();
+      document.body.classList.remove('splash-active');
       const el = document.getElementById('splash-screen');
       if (!el) return;
       el.classList.add('hide');
