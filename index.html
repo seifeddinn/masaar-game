@@ -2,10 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#050507">
   <title>نادي كسال ميديا · المسار — Masaar Knowledge</title>
   <meta name="description" content="مسابقة المسار المعرفية من نادي كسال ميديا — تحديات متنوعة ونظام مشاركين وترتيب النتائج.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0a0c'/%3E%3Cpath d='M 60 20 A 30 30 0 1 0 80 80 A 35 35 0 1 1 60 20 Z' fill='%23d4a85a'/%3E%3Cpolygon points='50,30 53,40 63,40 54,46 58,56 50,50 42,56 46,46 37,40 47,40' fill='%23d4a85a'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
   <script src="questions.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,12 +65,18 @@
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    button, .cat-btn, .option, .mobile-nav-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
     body {
       background: radial-gradient(circle at 50% 0%, #151020 0%, var(--bg) 100%);
       color: var(--cream);
       font-family: var(--sans);
       overflow: hidden;
       height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
     }
@@ -96,15 +106,15 @@
 
     /* ─── TOP BAR ─── */
     header {
-      padding: 12px 24px;
+      padding: calc(10px + env(safe-area-inset-top)) 22px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       background: var(--header-bg);
-      backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(160%);
       border-bottom: 1px solid var(--border);
       z-index: 100;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
     .brand-wrap {
@@ -506,7 +516,7 @@
     .lb-table { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; text-align: start; }
     .lb-row {
       display: grid;
-      grid-template-columns: 44px 1fr auto auto;
+      grid-template-columns: 44px 1fr auto;
       align-items: center;
       gap: 12px;
       padding: 12px 16px;
@@ -523,8 +533,9 @@
     .lb-rank { font-family: var(--mono); font-weight: 700; font-size: 16px; text-align: center; color: var(--gold-lt); }
     .lb-name { font-weight: 700; font-size: 15px; color: var(--cream); }
     .lb-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .lb-acc { font-family: var(--mono); font-size: 12px; color: var(--success); }
-    .lb-score { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--gold-lt); }
+    .lb-score-col { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+    .lb-acc { font-family: var(--mono); font-size: 11px; color: var(--success); }
+    .lb-score { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--gold-lt); white-space: nowrap; }
 
     /* ─── STRENGTHS & WEAKNESSES PANEL ─── */
     .sw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0; text-align: start; }
@@ -631,20 +642,115 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
+    /* ─── MOBILE BOTTOM NAV & EXPAND TOGGLE ─── */
+    .mobile-nav { display: none; }
+    .expand-cats-btn {
+      display: none;
+      margin: -10px auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--gold-lt);
+      padding: 9px 20px;
+      border-radius: 24px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     [dir="ltr"] .option { text-align: left; font-family: var(--sans); }
     [dir="ltr"] .q-text { font-family: var(--sans); }
 
+    @media (hover: none), (max-width: 680px) {
+      .opt-key { display: none; }
+    }
+
     @media (max-width: 680px) {
-      .card { padding: 24px 18px; }
-      .options-grid, .featured-mix-row, .sw-grid { grid-template-columns: 1fr; }
-      .cat-buttons, .stats-cat-grid { grid-template-columns: repeat(2, 1fr); }
-      header { padding: 10px 12px; }
-      .logo .arabic, .club-header-sub { display: none; }
+      header { padding: calc(8px + env(safe-area-inset-top)) 12px 8px; gap: 6px; }
       .header-club-logo { height: 28px; }
-      .dev-btn span.dev-btn-txt { display: none; }
-      .level-label, .level-xp-bar { display: none; }
-      .lb-row { grid-template-columns: 36px 1fr auto; }
-      .lb-acc { display: none; }
+      .logo { font-size: 15px; letter-spacing: 0.5px; }
+      .logo .arabic { font-size: 16px; }
+      [dir="rtl"] .logo-en-part { display: none; }
+      [dir="ltr"] .logo .arabic { display: none; }
+      .club-header-sub { font-size: 9px; }
+      .stats { gap: 6px; flex-wrap: nowrap; }
+      #header-hi-stat, #level-badge, #header-lb-btn, #header-stats-btn, #dev-header-btn { display: none !important; }
+      .player-pill-header { max-width: 110px; padding: 5px 9px; font-size: 11px; }
+      .stat-val { font-size: 14px; }
+      .stat-label { font-size: 8px; }
+      .lang-toggle { padding: 4px 9px; font-size: 10px; }
+
+      main { padding: 14px 10px calc(86px + env(safe-area-inset-bottom)); }
+      body.in-game main { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+
+      .card {
+        padding: 20px 14px;
+        border-radius: 20px;
+        backdrop-filter: blur(16px) saturate(150%);
+        -webkit-backdrop-filter: blur(16px) saturate(150%);
+      }
+      .intro-club-logo { height: 64px; }
+      .reg-input { font-size: 16px; padding: 11px 12px; }
+      .player-reg-form { min-width: 100%; }
+
+      .options-grid, .featured-mix-row, .sw-grid { grid-template-columns: 1fr; gap: 10px; }
+      .cat-buttons, .stats-cat-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .cat-btn { padding: 14px 10px; min-height: 96px; }
+
+      .game-header { margin-bottom: 12px; }
+      .ll-btn { width: 44px !important; height: 44px !important; font-size: 17px; }
+      #theme-btn, #mute-btn { width: 32px !important; height: 32px !important; font-size: 13px; }
+      .option { min-height: 54px; padding: 14px 15px; font-size: 15px; }
+      #next-btn { width: 100%; justify-content: center; padding: 14px 20px; font-size: 15px; }
+
+      .lb-row { grid-template-columns: 34px 1fr auto; gap: 8px; padding: 10px 12px; }
+      .toast { bottom: calc(82px + env(safe-area-inset-bottom)); }
+      body.in-game .toast { bottom: calc(20px + env(safe-area-inset-bottom)); }
+
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        z-index: 200;
+        background: var(--header-bg);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        border-top: 1px solid var(--border);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        gap: 4px;
+      }
+      body.in-game .mobile-nav { display: none; }
+      .mobile-nav-btn {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 6px 4px;
+        border-radius: 12px;
+        font-family: var(--sans);
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .mobile-nav-btn .mnav-ico { font-size: 18px; line-height: 1.1; }
+      .mobile-nav-btn.active {
+        color: var(--gold-lt);
+        background: var(--gold-dim);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -657,7 +763,7 @@
     <div class="brand-wrap" onclick="returnToIntro()">
       <img src="kassal-logo.png" alt="Kassal Media Club" class="header-club-logo" />
       <div class="brand-titles">
-        <div class="logo">Masaar · <span class="arabic">المسار</span></div>
+        <div class="logo"><span class="logo-en-part">Masaar · </span><span class="arabic">المسار</span></div>
         <div class="club-header-sub" data-i18n="club-name">نادي كسال ميديا</div>
       </div>
     </div>
@@ -666,7 +772,7 @@
         <span>👤</span>
         <span class="pname" id="header-player-name">سجّل اسمك</span>
       </button>
-      <div class="stat-item">
+      <div class="stat-item" id="header-hi-stat">
         <div class="stat-label" data-i18n="hi-score">أعلى نقاط</div>
         <div class="stat-val" id="high-score">0</div>
       </div>
@@ -681,8 +787,8 @@
         </div>
         <div class="level-xp-bar"><div class="level-xp-fill" id="level-xp-fill" style="width:0%"></div></div>
       </div>
-      <button class="ll-btn" onclick="showLeaderboard()" style="width:34px;height:34px;" title="لوحة المتصدرين">🏆</button>
-      <button class="ll-btn" onclick="showStats()" style="width:34px;height:34px;" title="نقاط القوة والضعف">📊</button>
+      <button class="ll-btn" id="header-lb-btn" onclick="showLeaderboard()" style="width:34px;height:34px;" title="لوحة المتصدرين">🏆</button>
+      <button class="ll-btn" id="header-stats-btn" onclick="showStats()" style="width:34px;height:34px;" title="نقاط القوة والضعف">📊</button>
       <button class="ll-btn dev-btn" id="dev-header-btn" onclick="openDevModal()" style="height:34px;" title="حساب المطور">
         <span>&lt;/&gt;</span>
         <span class="dev-btn-txt" data-i18n="dev-btn">المطور</span>
@@ -766,6 +872,7 @@
 
         <!-- Dynamic Categories Grid -->
         <div class="cat-buttons" id="intro-cat-grid"></div>
+        <button type="button" class="expand-cats-btn" id="expand-cats-btn" onclick="toggleShowAllCats()"></button>
 
         <div class="install-bar">
           <button class="btn-premium" id="install-btn" style="display:none;" onclick="installPWA()">📥 <span data-i18n="install">تثبيت التطبيق</span></button>
@@ -909,6 +1016,26 @@
     </div>
   </main>
 
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-nav-btn active" id="mnav-intro" onclick="returnToIntro()">
+      <span class="mnav-ico">🏠</span>
+      <span data-i18n="mnav-home">الرئيسية</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mnav-lb" onclick="showLeaderboard()">
+      <span class="mnav-ico">🏆</span>
+      <span data-i18n="mnav-ranks">المتصدرين</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mnav-stats" onclick="showStats()">
+      <span class="mnav-ico">📊</span>
+      <span data-i18n="mnav-stats">مستواي</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mnav-dev" onclick="openDevModal()">
+      <span class="mnav-ico">&lt;/&gt;</span>
+      <span data-i18n="dev-btn">المطور</span>
+    </button>
+  </nav>
+
   <!-- NAME REGISTRATION MODAL -->
   <div class="modal-backdrop" id="name-modal">
     <div class="modal-box">
@@ -992,6 +1119,7 @@
       ar: {
         'hi-score': 'أعلى نقاط', score: 'النقاط', title: 'MASAAR KNOWLEDGE', subtitle: 'مسار المعرفة الشامل',
         'club-name': 'نادي كسال ميديا', 'dev-btn': 'المطور',
+        'mnav-home': 'الرئيسية', 'mnav-ranks': 'المتصدرين', 'mnav-stats': 'مستواي',
         install: 'تثبيت التطبيق', back: 'العودة للرئيسية', retry: 'تحدي جديد', share: 'مشاركة',
         daily: 'تحدي اليوم', marathon: 'ماراثون المعرفة', 'res-title': 'اكتمل التحدي',
         'cat-all': 'تنوع شامل (من كل المواضيع)', 'cat-world': 'كوكتيل العلوم والمعارف العامة',
@@ -1003,6 +1131,7 @@
       en: {
         'hi-score': 'Top Score', score: 'Score', title: 'MASAAR KNOWLEDGE', subtitle: 'Ultimate Knowledge Arena',
         'club-name': 'Kassal Media Club', 'dev-btn': 'Dev',
+        'mnav-home': 'Home', 'mnav-ranks': 'Ranks', 'mnav-stats': 'Stats',
         install: 'Install App', back: 'Back to Home', retry: 'New Challenge', share: 'Share',
         daily: 'Daily Challenge', marathon: 'Endless Marathon', 'res-title': 'Quest Complete',
         'cat-all': 'All Topics Mix', 'cat-world': 'World & Sciences Mix (Non-Religious)',
@@ -1016,16 +1145,29 @@
     let currentTopicFilter = 'all';
     let currentDiff = 'easy';
     let warpSpeed = 1;
+    let showAllCatsMobile = false;
+
+    function haptic(pattern = 12) {
+      try {
+        if (navigator.vibrate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          navigator.vibrate(pattern);
+        }
+      } catch {}
+    }
 
     // ─── THEME & AUDIO ───
     function toggleTheme() {
       document.body.classList.toggle('light-mode');
       const isLight = document.body.classList.contains('light-mode');
       document.getElementById('theme-btn').textContent = isLight ? '☀️' : '🌙';
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', isLight ? '#F5EAD4' : '#050507');
       localStorage.setItem('masaar_theme', isLight ? 'light' : 'dark');
     }
     if (localStorage.getItem('masaar_theme') === 'light') {
       document.body.classList.add('light-mode');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', '#F5EAD4');
       window.addEventListener('DOMContentLoaded', () => {
         const b = document.getElementById('theme-btn');
         if (b) b.textContent = '☀️';
@@ -1048,9 +1190,9 @@
         osc.connect(g); g.connect(this.ctx.destination);
         osc.start(); osc.stop(this.ctx.currentTime + duration);
       },
-      correct() { this.playTone(523.25, 0.12); setTimeout(() => this.playTone(659.25, 0.25), 90); },
-      wrong() { this.playTone(130, 0.35, 'sawtooth', 0.12); },
-      click() { this.playTone(760, 0.04, 'sine', 0.04); },
+      correct() { haptic(22); this.playTone(523.25, 0.12); setTimeout(() => this.playTone(659.25, 0.25), 90); },
+      wrong() { haptic([35, 30, 35]); this.playTone(130, 0.35, 'sawtooth', 0.12); },
+      click() { haptic(10); this.playTone(760, 0.04, 'sine', 0.04); },
       achieve() { [523.25, 659.25, 783.99].forEach((f, i) => setTimeout(() => this.playTone(f, 0.18, 'triangle', 0.08), i * 95)); },
       dream() {
         if (this.muted || this.ambientStarted) return;
@@ -1285,6 +1427,7 @@
     // ─── RENDERING INTRO CATEGORIES ───
     function setTopicFilter(group, btn) {
       currentTopicFilter = group;
+      showAllCatsMobile = false;
       document.querySelectorAll('.topic-tabs .topic-tab').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       AudioEngine.click();
@@ -1300,8 +1443,15 @@
       return c ? (currentLang === 'ar' ? `${c.icon} ${c.ar}` : `${c.icon} ${c.en}`) : catId;
     }
 
+    function toggleShowAllCats() {
+      showAllCatsMobile = !showAllCatsMobile;
+      AudioEngine.click();
+      renderIntroCategories();
+    }
+
     function renderIntroCategories() {
       const grid = document.getElementById('intro-cat-grid');
+      const expandBtn = document.getElementById('expand-cats-btn');
       if (!grid) return;
       const isAr = currentLang === 'ar';
 
@@ -1318,7 +1468,22 @@
         ? CATEGORIES
         : CATEGORIES.filter(c => c.group === currentTopicFilter);
 
-      grid.innerHTML = filtered.map(c => {
+      const isMobile = window.innerWidth <= 680;
+      const shouldCollapse = isMobile && !showAllCatsMobile && filtered.length > 6;
+      const visibleCats = shouldCollapse ? filtered.slice(0, 6) : filtered;
+
+      if (expandBtn) {
+        if (isMobile && filtered.length > 6) {
+          expandBtn.style.display = 'inline-flex';
+          expandBtn.textContent = showAllCatsMobile
+            ? (isAr ? 'عرض أقل ⌃' : 'Show Less ⌃')
+            : (isAr ? `عرض كل المواضيع (${filtered.length}) ⌄` : `Show All Topics (${filtered.length}) ⌄`);
+        } else {
+          expandBtn.style.display = 'none';
+        }
+      }
+
+      grid.innerHTML = visibleCats.map(c => {
         const count = allQ.filter(q => q.cat === c.id).length;
         const s = catStats[c.id] || { c: 0, w: 0 };
         const total = s.c + s.w;
@@ -1397,18 +1562,29 @@
         }
       }
     }
+    let bgAnimId = null;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function initCanvas() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      stars = Array.from({ length: 320 }, () => new Star());
+      const count = prefersReducedMotion ? 50 : (window.innerWidth <= 680 ? 95 : 280);
+      stars = Array.from({ length: count }, () => new Star());
     }
     function drawBg() {
+      if (document.hidden) { bgAnimId = null; return; }
       ctx.fillStyle = document.body.classList.contains('light-mode') ? '#F5EAD4' : '#050507';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      stars.forEach(s => { s.update(); s.draw(); });
-      requestAnimationFrame(drawBg);
+      stars.forEach(s => { if (!prefersReducedMotion) s.update(); s.draw(); });
+      if (!prefersReducedMotion) bgAnimId = requestAnimationFrame(drawBg);
     }
-    window.addEventListener('resize', initCanvas);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !bgAnimId && !prefersReducedMotion) drawBg();
+    });
+    let resizeDeb = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeDeb);
+      resizeDeb = setTimeout(() => { initCanvas(); renderIntroCategories(); }, 150);
+    });
     initCanvas();
     drawBg();
 
@@ -1838,6 +2014,12 @@
 
       const hasNext = isMarathon ? (lives > 0 && currentQIndex < sessionQ.length - 1) : (currentQIndex < sessionQ.length - 1);
       document.getElementById('next-btn').textContent = hasNext ? locales[currentLang].next : locales[currentLang].finish;
+
+      if (window.innerWidth <= 680) {
+        setTimeout(() => {
+          fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 120);
+      }
     }
 
     function goNext() {
@@ -1964,8 +2146,10 @@
               <div class="lb-name">${escapeHtml(r.name)} ${i === 0 ? '👑' : ''}</div>
               <div class="lb-meta">${getCatLabel(r.cat)} · ${r.date || ''}${roundsTxt}</div>
             </div>
-            <div class="lb-acc">${r.acc}%</div>
-            <div class="lb-score">${r.score} ${isAr ? 'نقطة' : 'pts'}</div>
+            <div class="lb-score-col">
+              <div class="lb-score">${r.score} ${isAr ? 'نقطة' : 'pts'}</div>
+              <div class="lb-acc">${r.acc}%</div>
+            </div>
           </div>
         `;
       }).join('');
@@ -2110,6 +2294,12 @@
       document.querySelector('main').scrollTop = 0;
       document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
       document.getElementById(id).classList.add('active');
+      document.body.classList.toggle('in-game', id === 'game');
+      document.querySelectorAll('.mobile-nav-btn').forEach(b => b.classList.remove('active'));
+      const navMap = { intro: 'mnav-intro', leaderboard: 'mnav-lb', results: 'mnav-lb', stats: 'mnav-stats' };
+      if (navMap[id] && document.getElementById(navMap[id])) {
+        document.getElementById(navMap[id]).classList.add('active');
+      }
     }
 
     function returnToIntro() {

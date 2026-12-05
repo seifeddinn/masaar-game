@@ -1,10 +1,12 @@
-const CACHE_NAME = 'masaar-v13';
+const CACHE_NAME = 'masaar-v14';
 const ASSETS = [
   'index.html',
   'questions.json',
   'questions.js',
   'manifest.json',
-  'kassal-logo.png'
+  'kassal-logo.png',
+  'icon-192.png',
+  'icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
