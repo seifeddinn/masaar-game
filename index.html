@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نادي كسال ميديا · المسار — Masaar Knowledge</title>
+  <meta name="description" content="مسابقة المسار المعرفية من نادي كسال ميديا — تحديات متنوعة ونظام مشاركين وترتيب النتائج.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0a0c'/%3E%3Cpath d='M 60 20 A 30 30 0 1 0 80 80 A 35 35 0 1 1 60 20 Z' fill='%23d4a85a'/%3E%3Cpolygon points='50,30 53,40 63,40 54,46 58,56 50,50 42,56 46,46 37,40 47,40' fill='%23d4a85a'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <script src="questions.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050507;
+      --bg2: rgba(14, 12, 20, 0.9);
+      --gold: #c8924a;
+      --gold-lt: #e8b96e;
+      --gold-dim: rgba(200, 146, 74, 0.12);
+      --glow: rgba(200, 146, 74, 0.2);
+      --gold-deep: #9a6d2e;
+      --cream: #eddfc0;
+      --muted: rgba(237, 223, 192, 0.56);
+      --success: #10b981;
+      --error: #ef4444;
+      --warn: #f59e0b;
+      --serif: 'Playfair Display', serif;
+      --arabic: 'Tajawal', 'Cairo', sans-serif;
+      --sans: 'Cairo', 'DM Sans', sans-serif;
+      --mono: 'DM Mono', monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --glass: rgba(10, 8, 16, 0.84);
+      --border: rgba(200, 146, 74, 0.2);
+      --r: 24px;
+      --overlay-c1: rgba(200, 146, 74, 0.08);
+      --overlay-c2: rgba(5, 5, 15, 0.95);
+      --header-bg: rgba(5, 5, 8, 0.94);
+      --card-bg: linear-gradient(145deg, rgba(20, 16, 28, 0.8), rgba(10, 8, 16, 0.9));
+      --surface: rgba(255, 255, 255, 0.035);
+    }
+
+    body.light-mode {
+      --bg: #F5EAD4;
+      --bg2: rgba(250, 241, 222, 0.94);
+      --gold: #8B4513;
+      --gold-lt: #A0522D;
+      --gold-dim: rgba(139, 69, 19, 0.12);
+      --glow: rgba(139, 69, 19, 0.2);
+      --gold-deep: #5C2E0B;
+      --cream: #2C1E16;
+      --muted: rgba(44, 30, 22, 0.68);
+      --glass: rgba(255, 248, 235, 0.9);
+      --border: rgba(139, 69, 19, 0.25);
+      --overlay-c1: rgba(139, 69, 19, 0.05);
+      --overlay-c2: rgba(245, 234, 212, 0.95);
+      --header-bg: rgba(245, 234, 212, 0.94);
+      --card-bg: linear-gradient(145deg, rgba(255, 250, 240, 0.92), rgba(245, 234, 212, 0.94));
+      --surface: rgba(139, 69, 19, 0.05);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #151020 0%, var(--bg) 100%);
+      color: var(--cream);
+      font-family: var(--sans);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.light-mode {
+      background: radial-gradient(circle at 50% 0%, #fdf6e7 0%, var(--bg) 100%);
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+    /* ─── BACKGROUND CANVAS ─── */
+    #bg-canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.7; }
+    .overlay {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -10%, var(--overlay-c1) 0%, transparent 60%),
+        radial-gradient(circle at 20% 80%, rgba(200,146,74,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 90%, rgba(200,146,74,0.05) 0%, transparent 50%),
+        radial-gradient(circle at 50% 105%, var(--overlay-c2) 0%, transparent 60%);
+      animation: floatAura 15s ease-in-out infinite alternate;
+    }
+    @keyframes floatAura {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.04) translate(-1.5%, 1.5%); }
+    }
+
+    /* ─── TOP BAR ─── */
+    header {
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--header-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand-wrap {
+      display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0;
+    }
+    .header-club-logo {
+      height: 36px; width: auto; object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(200,146,74,0.3));
+      transition: transform 0.25s var(--ease);
+    }
+    .brand-wrap:hover .header-club-logo { transform: scale(1.06); }
+    .brand-titles { display: flex; flex-direction: column; line-height: 1.15; }
+    .logo {
+      font-family: var(--serif);
+      font-size: 18px;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+      background: linear-gradient(135deg, var(--gold-lt) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo .arabic { font-family: var(--arabic); font-size: 19px; font-weight: 700; letter-spacing: 0; }
+    .club-header-sub {
+      font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.4px;
+    }
+
+    .stats { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .stat-item { text-align: center; }
+    .stat-label { font-size: 9px; text-transform: uppercase; color: var(--muted); letter-spacing: 1px; margin-bottom: 2px; }
+    .stat-val { font-family: var(--mono); color: var(--gold); font-size: 16px; font-weight: 600; line-height: 1; }
+
+    .player-pill-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(200,146,74,0.08);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: var(--gold-lt);
+      cursor: pointer;
+      transition: 0.25s;
+      max-width: 170px;
+    }
+    .player-pill-header:hover { border-color: var(--gold); background: var(--gold-dim); }
+    .player-pill-header span.pname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+
+    .lang-toggle {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 5px 12px; border-radius: 20px; cursor: pointer; font-size: 11px;
+      font-family: var(--mono); letter-spacing: 0.5px; transition: 0.25s; white-space: nowrap;
+    }
+    .lang-toggle:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+    /* ─── MAIN CONTAINER ─── */
+    main {
+      flex: 1; overflow-y: auto; overflow-x: hidden;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 28px 16px 48px; position: relative;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--r);
+      width: 100%; max-width: 780px; padding: 36px 40px; margin: auto 0;
+      box-shadow: 0 40px 90px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.04) inset;
+      position: relative;
+      backdrop-filter: blur(40px) saturate(180%);
+      -webkit-backdrop-filter: blur(40px) saturate(180%);
+      display: none;
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0; border-radius: var(--r); padding: 1px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02) 45%, transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    }
+    .card::after {
+      content: ''; position: absolute; top: 0; left: 16%; right: 16%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius: 2px; opacity: 0.9; filter: blur(1px);
+    }
+    .card.active { display: block; opacity: 1; transform: translateY(0) scale(1); }
+
+    /* ─── INTRO SCREEN & CLUB EMBLEM ─── */
+    .intro-content { text-align: center; }
+    .intro-club-hero {
+      display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    .intro-club-logo-wrap {
+      padding: 12px 24px;
+      border-radius: 20px;
+      background: radial-gradient(circle at center, rgba(200,146,74,0.14) 0%, rgba(200,146,74,0.03) 70%);
+      border: 1px solid rgba(200,146,74,0.28);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25), 0 0 24px rgba(200,146,74,0.12);
+    }
+    .intro-club-logo {
+      height: 82px; width: auto; max-width: 100%; display: block;
+      filter: drop-shadow(0 4px 12px rgba(200,146,74,0.28));
+    }
+    .intro-club-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 16px; border-radius: 20px;
+      background: var(--gold-dim); border: 1px solid var(--border);
+      color: var(--gold-lt); font-size: 13px; font-weight: 700;
+    }
+    .intro-title {
+      font-family: var(--serif); font-size: clamp(30px, 5.5vw, 44px); margin-bottom: 6px;
+      background: linear-gradient(to right, var(--cream) 20%, var(--gold) 45%, var(--gold-lt) 65%, var(--cream) 85%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      line-height: 1.15; animation: shineTitle 5s linear infinite;
+    }
+    @keyframes shineTitle { to { background-position: 200% center; } }
+    .intro-subtitle { font-family: var(--arabic); font-size: 21px; font-weight: 700; margin-bottom: 18px; color: var(--gold-lt); }
+    .intro-desc { color: var(--muted); margin: 0 auto 22px; max-width: 560px; line-height: 1.8; font-size: 14px; }
+
+    /* ─── DEVELOPER MODAL & BADGE ─── */
+    .dev-btn {
+      width: auto !important; padding: 0 11px !important; border-radius: 18px !important;
+      gap: 5px; font-size: 12px !important; font-weight: 700; font-family: var(--mono);
+    }
+    .dev-footer-pill {
+      margin-top: 18px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 16px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); font-size: 12px; cursor: pointer; transition: 0.25s;
+    }
+    .dev-footer-pill:hover { border-color: var(--gold); color: var(--gold-lt); background: var(--gold-dim); }
+    .dev-handle-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(200,146,74,0.12); border: 1px solid var(--gold);
+      padding: 8px 18px; border-radius: 30px; margin: 10px 0 14px;
+      font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--gold-lt);
+      direction: ltr;
+    }
+    .qr-frame {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 18px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 6px auto 14px;
+    }
+    .qr-caption {
+      font-family: var(--mono); font-size: 11px; font-weight: 700; color: #3d2b14; letter-spacing: 0.5px;
+    }
+
+    /* ─── PLAYER REGISTRATION BAR ─── */
+    .player-reg-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      text-align: start;
+    }
+    .player-reg-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .player-reg-title {
+      font-size: 13px; font-weight: 700; color: var(--gold-lt); display: flex; align-items: center; gap: 8px;
+    }
+    .player-reg-form {
+      display: flex; gap: 8px; flex: 1; min-width: 240px; max-width: 440px;
+    }
+    .reg-input {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 14px;
+      outline: none;
+      transition: 0.25s;
+    }
+    body.light-mode .reg-input { background: rgba(255,255,255,0.65); }
+    .reg-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-dim); }
+    .reg-input::placeholder { color: var(--muted); }
+    .btn-sm {
+      background: linear-gradient(135deg, var(--gold-lt), var(--gold));
+      color: #0a0804; border: none; border-radius: 12px; padding: 10px 18px;
+      font-weight: 700; font-family: var(--sans); font-size: 13px; cursor: pointer;
+      transition: 0.25s; white-space: nowrap;
+    }
+    .btn-sm:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(200,146,74,0.35); }
+    .recent-players {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center;
+    }
+    .recent-lbl { font-size: 11px; color: var(--muted); }
+    .player-chip {
+      background: rgba(200,146,74,0.08); border: 1px solid rgba(200,146,74,0.22);
+      color: var(--cream); border-radius: 20px; padding: 4px 12px; font-size: 12px;
+      cursor: pointer; transition: 0.2s; font-family: var(--sans);
+    }
+    .player-chip:hover, .player-chip.active {
+      background: var(--gold); color: #0a0804; border-color: var(--gold); font-weight: 700;
+    }
+
+    /* ─── WINNER PREVIEW STRIP ON INTRO ─── */
+    .winner-mini-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(200,146,74,0.12), rgba(200,146,74,0.03));
+      border: 1px solid rgba(200,146,74,0.3);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    /* ─── MODE & DIFFICULTY BAR ─── */
+    .quick-modes { display: flex; gap: 10px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap; }
+    .daily-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16,185,129,0.09); border: 1px solid rgba(16,185,129,0.32);
+      border-radius: 24px; padding: 8px 18px; font-family: var(--sans); font-size: 12px;
+      font-weight: 600; color: var(--success); cursor: pointer; transition: 0.25s;
+    }
+    .daily-badge:hover { background: rgba(16,185,129,0.18); border-color: var(--success); transform: translateY(-2px); }
+    .daily-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); animation: dotPulse 1.5s infinite; flex-shrink: 0; }
+    @keyframes dotPulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+    .diff-grid { display: flex; gap: 8px; margin-bottom: 20px; justify-content: center; flex-wrap: wrap; }
+    .diff-btn {
+      padding: 7px 20px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 30px; color: var(--muted); font-size: 12px; font-weight: 600;
+      font-family: var(--sans); cursor: pointer; transition: all 0.25s var(--ease);
+    }
+    .diff-btn.active {
+      background: linear-gradient(135deg, rgba(200,146,74,0.24), rgba(200,146,74,0.1));
+      border-color: var(--gold); color: var(--gold-lt); box-shadow: 0 0 16px rgba(200,146,74,0.16);
+    }
+    .diff-btn:hover { border-color: var(--gold); color: var(--cream); }
+
+    /* ─── TOPIC GROUP TABS ─── */
+    .topic-tabs {
+      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .topic-tab {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: 0.25s; font-family: var(--sans);
+    }
+    .topic-tab.active {
+      background: var(--gold-dim); border-color: var(--gold); color: var(--gold-lt);
+    }
+
+    .featured-mix-row {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    .cat-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+    .cat-btn {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 12px; color: var(--cream); font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: all 0.3s var(--ease-back);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      position: relative; overflow: hidden; font-family: var(--arabic);
+    }
+    .cat-btn:hover {
+      background: rgba(200,146,74,0.1); border-color: var(--gold);
+      transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    }
+    .cat-icon { font-size: 26px; line-height: 1; }
+    .cat-count { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+    .cat-prog-bar { width: 80%; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+    body.light-mode .cat-prog-bar { background: rgba(0,0,0,0.08); }
+    .cat-prog-fill { height: 100%; background: var(--success); width: 0%; transition: width 0.5s; }
+
+    .install-bar { margin-top: 12px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-premium {
+      background: linear-gradient(135deg, var(--gold-lt), var(--gold), var(--gold-deep), var(--gold));
+      background-size: 300% 300%;
+      color: #0a0804; border: none; padding: 13px 30px; border-radius: 30px;
+      font-weight: 700; cursor: pointer; transition: all 0.35s var(--ease-back);
+      font-family: var(--sans); font-size: 14px; box-shadow: 0 8px 24px rgba(200,146,74,0.35);
+      animation: gradientMove 5s ease infinite; position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    @keyframes gradientMove { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    .btn-premium:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 32px rgba(200,146,74,0.5); }
+    .btn-secondary {
+      background: transparent; border: 1px solid var(--border); color: var(--cream);
+      padding: 11px 22px; border-radius: 30px; cursor: pointer; transition: 0.25s;
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold-lt); background: var(--gold-dim); }
+
+    /* ─── GAME SCREEN ─── */
+    .game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 10px; flex-wrap: wrap; }
+    .game-meta-left { display: flex; align-items: center; gap: 10px; }
+    .cat-tag-pill {
+      font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px;
+      background: var(--gold-dim); border: 1px solid var(--border); color: var(--gold-lt);
+    }
+    .streak {
+      font-family: var(--mono); font-weight: 700; letter-spacing: 1px; font-size: 14px;
+      background: linear-gradient(135deg, #ff9a6c, #ff6b6b);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .timer-pill {
+      font-family: var(--mono); font-size: 13px; font-weight: 700;
+      padding: 4px 10px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--gold-lt);
+    }
+    .timer-pill.danger { color: var(--error); border-color: var(--error); animation: pulseDanger 0.7s infinite alternate; }
+    .lifelines { display: flex; gap: 8px; }
+    .ll-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface); color: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.25s var(--ease); font-size: 15px;
+    }
+    .ll-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-dim); transform: scale(1.1); }
+    .ll-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+
+    .timer-track { width: 100%; height: 4px; background: rgba(237,223,192,0.1); margin-bottom: 22px; border-radius: 3px; overflow: hidden; }
+    .timer-fill { width: 100%; height: 100%; background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-lt)); transform-origin: left; }
+    .timer-fill.danger { background: linear-gradient(90deg, #991b1b, var(--error), #fca5a5); box-shadow: 0 0 12px var(--error); }
+    @keyframes pulseDanger { from { opacity: 1; } to { opacity: 0.55; } }
+
+    .q-text { font-family: var(--arabic); font-size: clamp(20px, 3.6vw, 27px); line-height: 1.6; text-align: center; margin-bottom: 24px; min-height: 76px; color: var(--cream); font-weight: 600; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .option {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px; color: var(--cream); font-size: 16px;
+      cursor: pointer; transition: all 0.28s var(--ease-back);
+      text-align: right; font-family: var(--arabic); font-weight: 500;
+      position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px;
+    }
+    .opt-key {
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; flex-shrink: 0;
+    }
+    .option:hover:not(:disabled) {
+      background: rgba(200,146,74,0.1); border-color: var(--gold);
+      transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    }
+    .option.correct { background: rgba(16,185,129,0.14) !important; border-color: var(--success) !important; color: #34d399 !important; }
+    body.light-mode .option.correct { color: #065f46 !important; }
+    .option.wrong { background: rgba(239,68,68,0.12) !important; border-color: var(--error) !important; color: #f87171 !important; }
+    body.light-mode .option.wrong { color: #991b1b !important; }
+    .option.hidden { opacity: 0; pointer-events: none; transform: scale(0.92); }
+
+    .particle {
+      position: fixed; pointer-events: none; border-radius: 50%;
+      animation: pop 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; z-index: 1000;
+    }
+    @keyframes pop { 0% { transform: scale(1) translate(0, 0); opacity: 1; } 100% { transform: scale(0) translate(var(--tx), var(--ty)); opacity: 0; } }
+
+    .feedback { margin-top: 22px; text-align: center; animation: feedbackIn 0.35s var(--ease); display: none; }
+    @keyframes feedbackIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .feedback-title {
+      font-family: var(--sans); font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--gold-lt);
+    }
+    .feedback-msg { color: var(--cream); margin: 0; line-height: 1.75; font-family: var(--arabic); font-size: 16px; opacity: 0.9; }
+
+    .narrator-box {
+      background: rgba(200,146,74,0.06);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 15px; margin-bottom: 16px; display: flex; gap: 12px; align-items: flex-start; text-align: start;
+    }
+    .narrator-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--gold-dim); border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* ─── WINNER SPOTLIGHT & LEADERBOARD ─── */
+    .winner-spotlight {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.16), rgba(200, 146, 74, 0.06));
+      border: 1px solid rgba(234, 179, 8, 0.5);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin: 18px 0;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(234, 179, 8, 0.12);
+    }
+    .winner-crown { font-size: 36px; line-height: 1; margin-bottom: 6px; }
+    .winner-tag { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--gold-lt); text-transform: uppercase; }
+    .winner-name { font-size: clamp(22px, 4vw, 30px); font-weight: 800; color: var(--cream); margin: 6px 0 4px; }
+    .winner-score-line { font-family: var(--mono); font-size: 15px; color: var(--gold-lt); font-weight: 600; }
+
+    .lb-table { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; text-align: start; }
+    .lb-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: 0.2s;
+    }
+    .lb-row.rank-1 {
+      background: linear-gradient(90deg, rgba(234,179,8,0.14), rgba(200,146,74,0.04));
+      border-color: rgba(234,179,8,0.5);
+    }
+    .lb-row.is-current { box-shadow: 0 0 0 1px var(--gold) inset; }
+    .lb-rank { font-family: var(--mono); font-weight: 700; font-size: 16px; text-align: center; color: var(--gold-lt); }
+    .lb-name { font-weight: 700; font-size: 15px; color: var(--cream); }
+    .lb-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .lb-acc { font-family: var(--mono); font-size: 12px; color: var(--success); }
+    .lb-score { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--gold-lt); }
+
+    /* ─── STRENGTHS & WEAKNESSES PANEL ─── */
+    .sw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0; text-align: start; }
+    .sw-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+    }
+    .sw-box.strengths { border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.04); }
+    .sw-box.weaknesses { border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.04); }
+    .sw-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .sw-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,0.15); margin-bottom: 6px; font-size: 13px;
+    }
+    body.light-mode .sw-item { background: rgba(255,255,255,0.55); }
+    .sw-practice-btn {
+      background: var(--gold-dim); border: 1px solid var(--gold); color: var(--gold-lt);
+      border-radius: 8px; padding: 3px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    /* ─── RESULTS ─── */
+    .res-score {
+      font-family: var(--serif); font-size: clamp(48px, 9vw, 72px); line-height: 1; margin: 10px 0;
+      background: linear-gradient(135deg, var(--cream), var(--gold-lt), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .res-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+    .res-stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; }
+    .res-stat-val { font-family: var(--mono); font-size: 20px; color: var(--gold-lt); font-weight: 700; }
+    .res-stat-lbl { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+    .ach-strip { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 18px; }
+    .ach-chip { display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 14px; font-size: 11px; border: 1px solid var(--border); color: var(--muted); opacity: 0.32; transition: 0.3s; }
+    .ach-chip.unlocked { opacity: 1; color: var(--gold-lt); border-color: var(--gold); background: var(--gold-dim); }
+
+    /* ─── PROGRESS TRACK ─── */
+    .progress-track { display: flex; gap: 5px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+    .prog-dot { width: 22px; height: 4px; border-radius: 2px; background: rgba(232,217,184,0.12); transition: all 0.35s var(--ease); }
+    .prog-dot.current { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+    .prog-dot.correct { background: var(--success); }
+    .prog-dot.wrong { background: var(--error); }
+    .prog-dot.timeout { background: rgba(239,68,68,0.45); }
+
+    /* ─── LEVEL BADGE ─── */
+    .level-badge { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; }
+    .level-label { font-family: var(--mono); font-size: 8px; color: var(--muted); text-transform: uppercase; line-height: 1.1; }
+    .level-name { font-size: 11px; color: var(--gold-lt); font-weight: 700; line-height: 1.2; }
+    .level-xp-bar { width: 42px; height: 3px; background: rgba(200,146,74,0.15); border-radius: 2px; overflow: hidden; }
+    .level-xp-fill { height: 100%; background: var(--gold); transition: width 0.8s var(--ease); }
+
+    /* ─── STATS RADIAL ─── */
+    .stats-cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .radial-prog {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: conic-gradient(var(--gold) var(--p, 0%), rgba(255,255,255,0.08) 0);
+      display: flex; align-items: center; justify-content: center; position: relative; margin: 0 auto 6px;
+    }
+    .radial-prog::after { content: ''; position: absolute; inset: 4px; background: var(--bg2); border-radius: 50%; }
+    .radial-val { position: relative; z-index: 1; font-family: var(--mono); font-size: 12px; color: var(--gold-lt); font-weight: 700; }
+
+    /* ─── MODAL FOR NAME REGISTRATION ─── */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 1100; background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg2); border: 1px solid var(--gold); border-radius: 22px;
+      padding: 28px 26px; width: 100%; max-width: 440px; text-align: center;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.7), 0 0 35px var(--glow);
+      animation: feedbackIn 0.3s var(--ease);
+    }
+
+    /* ─── STREAK VISUALS ─── */
+    .card#game.streak-3 { box-shadow: 0 0 28px rgba(255,165,0,0.2); border-color: rgba(255,165,0,0.45); }
+    .card#game.streak-4 { box-shadow: 0 0 38px rgba(255,69,0,0.28); border-color: rgba(255,69,0,0.55); }
+    .card#game.streak-5 { box-shadow: 0 0 50px rgba(234,179,8,0.35); border-color: rgba(234,179,8,0.65); }
+    .ultra-banner {
+      position: absolute; top: 18%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0; pointer-events: none; z-index: 100; font-size: 28px; color: #fff;
+      text-shadow: 0 0 15px rgba(255,255,255,0.8), 0 0 30px rgba(255,69,0,0.8);
+      font-family: var(--serif); font-weight: bold; white-space: nowrap; transition: all 0.45s var(--ease);
+    }
+    .ultra-banner.show { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+
+    /* ─── POPUPS & TOAST ─── */
+    .ach-popup {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%) scale(0.85);
+      background: var(--bg2); border: 1px solid var(--gold); backdrop-filter: blur(24px);
+      padding: 12px 22px; display: flex; align-items: center; gap: 12px; z-index: 1200;
+      border-radius: 14px; opacity: 0; pointer-events: none; transition: all 0.35s var(--ease);
+      min-width: 250px; box-shadow: 0 0 35px rgba(200,146,74,0.25);
+    }
+    .ach-popup.show { opacity: 1; transform: translateX(-50%) scale(1); }
+    .ach-popup-icon { font-size: 24px; }
+    .ach-popup-title { font-size: 10px; letter-spacing: 1px; color: var(--gold-lt); text-transform: uppercase; }
+    .ach-popup-name { font-size: 15px; font-weight: 700; color: var(--cream); }
+
+    .toast {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(50px);
+      background: var(--bg2); border: 1px solid var(--gold); color: var(--gold-lt);
+      padding: 10px 24px; border-radius: 30px; backdrop-filter: blur(24px);
+      transition: all 0.35s var(--ease); opacity: 0; z-index: 1200;
+      font-size: 13px; font-weight: 600; box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    [dir="ltr"] .option { text-align: left; font-family: var(--sans); }
+    [dir="ltr"] .q-text { font-family: var(--sans); }
+
+    @media (max-width: 680px) {
+      .card { padding: 24px 18px; }
+      .options-grid, .featured-mix-row, .sw-grid { grid-template-columns: 1fr; }
+      .cat-buttons, .stats-cat-grid { grid-template-columns: repeat(2, 1fr); }
+      header { padding: 10px 12px; }
+      .logo .arabic, .club-header-sub { display: none; }
+      .header-club-logo { height: 28px; }
+      .dev-btn span.dev-btn-txt { display: none; }
+      .level-label, .level-xp-bar { display: none; }
+      .lb-row { grid-template-columns: 36px 1fr auto; }
+      .lb-acc { display: none; }
+    }
+  </style>
+</head>
+<body dir="rtl">
+
+  <canvas id="bg-canvas"></canvas>
+  <div class="overlay"></div>
+
+  <header>
+    <div class="brand-wrap" onclick="returnToIntro()">
+      <img src="kassal-logo.png" alt="Kassal Media Club" class="header-club-logo" />
+      <div class="brand-titles">
+        <div class="logo">Masaar · <span class="arabic">المسار</span></div>
+        <div class="club-header-sub" data-i18n="club-name">نادي كسال ميديا</div>
+      </div>
+    </div>
+    <div class="stats">
+      <button class="player-pill-header" id="header-player-btn" onclick="openNameModal()" title="تغيير المشارك">
+        <span>👤</span>
+        <span class="pname" id="header-player-name">سجّل اسمك</span>
+      </button>
+      <div class="stat-item">
+        <div class="stat-label" data-i18n="hi-score">أعلى نقاط</div>
+        <div class="stat-val" id="high-score">0</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label" data-i18n="score">النقاط</div>
+        <div class="stat-val" id="score">0</div>
+      </div>
+      <div class="level-badge" id="level-badge">
+        <div>
+          <div class="level-label">LVL</div>
+          <div class="level-name" id="level-name">📖 مبتدئ</div>
+        </div>
+        <div class="level-xp-bar"><div class="level-xp-fill" id="level-xp-fill" style="width:0%"></div></div>
+      </div>
+      <button class="ll-btn" onclick="showLeaderboard()" style="width:34px;height:34px;" title="لوحة المتصدرين">🏆</button>
+      <button class="ll-btn" onclick="showStats()" style="width:34px;height:34px;" title="نقاط القوة والضعف">📊</button>
+      <button class="ll-btn dev-btn" id="dev-header-btn" onclick="openDevModal()" style="height:34px;" title="حساب المطور">
+        <span>&lt;/&gt;</span>
+        <span class="dev-btn-txt" data-i18n="dev-btn">المطور</span>
+      </button>
+      <button class="ll-btn" id="theme-btn" onclick="toggleTheme()" style="width:34px;height:34px;" title="المظهر">🌙</button>
+      <button class="ll-btn" id="mute-btn" onclick="toggleMute()" style="width:34px;height:34px;" title="الصوت">🔊</button>
+      <button class="lang-toggle" id="lang-btn" onclick="toggleLang()">English</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- INTRO -->
+    <div class="card active" id="intro">
+      <div class="intro-content">
+        <div class="intro-club-hero">
+          <div class="intro-club-logo-wrap">
+            <img src="kassal-logo.png" alt="نادي كسال ميديا - Kassal Media Club" class="intro-club-logo" />
+          </div>
+          <div class="intro-club-badge">⛰️ <span data-i18n="club-name">نادي كسال ميديا</span></div>
+        </div>
+        <h1 class="intro-title" data-i18n="title">MASAAR KNOWLEDGE</h1>
+        <h2 class="intro-subtitle" data-i18n="subtitle">مسار المعرفة الشامل</h2>
+
+        <!-- Participant Registration -->
+        <div class="player-reg-card">
+          <div class="player-reg-top">
+            <div class="player-reg-title" id="reg-status-label">👤 سجّل اسمك للمنافسة وحفظ نتيجتك:</div>
+            <form class="player-reg-form" onsubmit="event.preventDefault(); registerPlayerFromIntro();">
+              <input type="text" class="reg-input" id="intro-player-input" maxlength="28" placeholder="اكتب اسم المشارك هنا..." />
+              <button type="submit" class="btn-sm" id="intro-reg-btn">تسجيل</button>
+            </form>
+          </div>
+          <div class="recent-players" id="recent-players-intro"></div>
+        </div>
+
+        <!-- Current Top Winner Preview -->
+        <div class="winner-mini-strip" id="intro-winner-strip" style="display:none;">
+          <div id="intro-winner-text"></div>
+          <button class="btn-sm" onclick="showLeaderboard()" id="intro-lb-btn">عرض الترتيب 🏆</button>
+        </div>
+
+        <!-- Quick Modes -->
+        <div class="quick-modes">
+          <button class="daily-badge" onclick="tryStartQuiz('daily')">
+            <div class="daily-dot"></div>
+            <span data-i18n="daily">تحدي اليوم</span>
+          </button>
+          <button class="daily-badge" onclick="tryStartQuiz('marathon')" style="background: rgba(200, 146, 74, 0.1); border-color: rgba(200, 146, 74, 0.35); color: var(--gold-lt);">
+            <span>♾️</span>
+            <span data-i18n="marathon">ماراثون المعرفة</span>
+          </button>
+        </div>
+
+        <!-- Difficulty -->
+        <div class="diff-grid">
+          <button class="diff-btn active" onclick="setDiff('easy', this)" data-i18n="diff-easy">سهل</button>
+          <button class="diff-btn" onclick="setDiff('med', this)" data-i18n="diff-med">متوسط</button>
+          <button class="diff-btn" onclick="setDiff('hard', this)" data-i18n="diff-hard">صعب</button>
+        </div>
+
+        <!-- Featured Multi-Topic Mixes -->
+        <div class="featured-mix-row">
+          <button class="cat-btn" style="border-color: var(--gold); background: rgba(200,146,74,0.08);" onclick="tryStartQuiz('all')">
+            <span class="cat-icon">📚</span>
+            <span data-i18n="cat-all">تنوع شامل (من كل المواضيع)</span>
+            <span class="cat-count" id="count-all">439</span>
+          </button>
+          <button class="cat-btn" style="border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.06);" onclick="tryStartQuiz('world')">
+            <span class="cat-icon">🌍</span>
+            <span data-i18n="cat-world">كوكتيل العلوم والمعارف العامة</span>
+            <span class="cat-count" id="count-world">210</span>
+          </button>
+        </div>
+
+        <!-- Topic Filter Tabs -->
+        <div class="topic-tabs">
+          <button class="topic-tab active" onclick="setTopicFilter('all', this)" id="tab-all">كل المواضيع (18)</button>
+          <button class="topic-tab" onclick="setTopicFilter('world', this)" id="tab-world">🌍 علوم ومعارف عامة (12)</button>
+          <button class="topic-tab" onclick="setTopicFilter('islamic', this)" id="tab-islamic">🕌 الثقافة الإسلامية (6)</button>
+        </div>
+
+        <!-- Dynamic Categories Grid -->
+        <div class="cat-buttons" id="intro-cat-grid"></div>
+
+        <div class="install-bar">
+          <button class="btn-premium" id="install-btn" style="display:none;" onclick="installPWA()">📥 <span data-i18n="install">تثبيت التطبيق</span></button>
+          <button class="btn-secondary" onclick="showLeaderboard()">🏆 <span data-i18n="btn-lb">لوحة المتصدرين والفائز</span></button>
+          <button class="btn-secondary" onclick="showStats()">📊 <span data-i18n="btn-stats">نقاط القوة والضعف</span></button>
+        </div>
+
+        <button class="dev-footer-pill" onclick="openDevModal()">
+          <span>&lt;/&gt;</span>
+          <span id="intro-dev-footer">تطوير: @Moh_lkh32 · نادي كسال ميديا</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- GAME -->
+    <div class="card" id="game">
+      <div class="ultra-banner" id="ultra-banner">🔥 ULTRA STREAK 🔥</div>
+      <div class="game-header">
+        <div class="game-meta-left">
+          <span class="cat-tag-pill" id="game-cat-pill">📚</span>
+          <div class="streak" id="streak">🔥</div>
+          <div class="timer-pill" id="timer-pill">⏱️ 30s</div>
+        </div>
+        <div class="lifelines">
+          <button class="ll-btn" id="ll-5050" onclick="use5050()" title="50/50">🌗</button>
+          <button class="ll-btn" id="ll-time" onclick="useTime()" title="+15s">⏳</button>
+          <button class="ll-btn" id="ll-hint" onclick="useHint()" title="تلميح">💡</button>
+        </div>
+        <div class="stat-item" style="text-align:end;">
+          <div class="stat-label" id="q-counter">سؤال 1 / 15</div>
+        </div>
+      </div>
+
+      <div class="progress-track" id="progress-track"></div>
+      <div class="timer-track"><div class="timer-fill" id="timer-bar"></div></div>
+
+      <div class="question-box">
+        <div class="q-text" id="q-text"></div>
+        <div class="options-grid" id="options-grid"></div>
+      </div>
+
+      <div class="feedback" id="feedback">
+        <div class="feedback-title" id="fb-title">✨</div>
+        <div class="narrator-box">
+          <div class="narrator-avatar">✨</div>
+          <div class="feedback-msg" id="fb-msg"></div>
+        </div>
+        <div style="margin-top:16px;">
+          <button class="btn-premium" id="next-btn" onclick="goNext()">السؤال التالي</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="card" id="results">
+      <div class="intro-content">
+        <h1 class="intro-title" data-i18n="res-title">اكتمل التحدي</h1>
+        <h2 class="intro-subtitle" id="res-player-rank" style="font-size: 19px;"></h2>
+        <div class="res-score" id="res-score">0</div>
+        <div class="res-stats">
+          <div class="res-stat-box"><div class="res-stat-val" id="rs-correct">0</div><div class="res-stat-lbl" id="rs-correct-lbl">صحيح</div></div>
+          <div class="res-stat-box"><div class="res-stat-val" id="rs-streak">×0</div><div class="res-stat-lbl" id="rs-streak-lbl">أعلى سلسلة</div></div>
+          <div class="res-stat-box"><div class="res-stat-val" id="rs-acc">0%</div><div class="res-stat-lbl" id="rs-acc-lbl">الدقة</div></div>
+        </div>
+
+        <!-- Winner Spotlight & Session Ranking -->
+        <div class="winner-spotlight" id="res-winner-spotlight"></div>
+
+        <div id="res-rankings-box" style="margin: 18px 0;">
+          <h4 style="font-size: 15px; color: var(--gold-lt); margin-bottom: 10px;" id="res-lb-title">🏆 ترتيب المشاركين حسب النقاط</h4>
+          <div class="lb-table" id="res-lb-list"></div>
+        </div>
+
+        <div class="ach-strip" id="ach-strip"></div>
+        <p class="intro-desc" id="res-msg" style="margin-bottom: 18px;"></p>
+
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn-premium" onclick="returnToIntro()" data-i18n="retry">تحدي جديد</button>
+          <button class="btn-secondary" onclick="switchParticipant()">👤 <span id="btn-switch-player">مشارك آخر</span></button>
+          <button class="btn-secondary" onclick="showReview()">📋 <span id="btn-review-lbl">مراجعة الإجابات</span></button>
+          <button class="btn-secondary" onclick="shareScore()">📤 <span data-i18n="share">مشاركة</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div class="card" id="leaderboard">
+      <div class="intro-content">
+        <h1 class="intro-title" id="lb-page-title">LEADERBOARD</h1>
+        <h2 class="intro-subtitle" id="lb-page-sub">ترتيب المشاركين وإعلان الفائز</h2>
+
+        <div class="winner-spotlight" id="lb-winner-spotlight"></div>
+
+        <div class="topic-tabs" style="margin-top: 14px;">
+          <button class="topic-tab active" id="lb-tab-players" onclick="setLeaderboardMode('players', this)">🏆 ترتيب المشاركين (أعلى نقاط)</button>
+          <button class="topic-tab" id="lb-tab-rounds" onclick="setLeaderboardMode('rounds', this)">📜 جميع الجولات</button>
+        </div>
+
+        <div class="lb-table" id="lb-full-list" style="max-height: 360px; overflow-y: auto;"></div>
+
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top: 24px;">
+          <button class="btn-premium" onclick="returnToIntro()" data-i18n="back">العودة للرئيسية</button>
+          <button class="btn-secondary" onclick="clearLeaderboard()" style="color: var(--error); border-color: rgba(239,68,68,0.35);" id="lb-clear-btn">🗑️ مسح السكور</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEW -->
+    <div class="card" id="review">
+      <div class="intro-content">
+        <h1 class="intro-title" id="rev-title">REVIEW</h1>
+        <div id="review-list" style="max-height: 430px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;"></div>
+        <button class="btn-premium" onclick="switchView('results')" id="btn-back-results">رجوع للنتائج</button>
+      </div>
+    </div>
+
+    <!-- STATS & STRENGTHS/WEAKNESSES HUB -->
+    <div class="card" id="stats">
+      <div class="intro-content">
+        <h1 class="intro-title" id="st-title">MY JOURNEY</h1>
+        <div class="res-stats">
+          <div class="res-stat-box"><div class="res-stat-val" id="st-xp">0</div><div class="res-stat-lbl" id="st-xp-lbl">إجمالي الخبرة</div></div>
+          <div class="res-stat-box"><div class="res-stat-val" id="st-acc">0%</div><div class="res-stat-lbl" id="st-acc-lbl">الدقة الكلية</div></div>
+          <div class="res-stat-box"><div class="res-stat-val" id="st-played">0</div><div class="res-stat-lbl" id="st-played-lbl">أسئلة مجابة</div></div>
+        </div>
+
+        <h4 style="color: var(--gold-lt); margin: 18px 0 8px;" id="st-sw-title">تحليل نقاط القوة والضعف</h4>
+        <div class="sw-grid" id="st-sw-grid"></div>
+
+        <h4 style="color: var(--gold-lt); margin: 20px 0 12px;" id="st-cat-title">إتقان المواضيع الـ 18</h4>
+        <div class="stats-cat-grid" id="stats-cat-grid"></div>
+
+        <h4 style="color: var(--gold-lt); margin: 20px 0 12px;" id="st-ach-title">الإنجازات</h4>
+        <div class="ach-strip" id="stats-ach-strip"></div>
+
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:24px;">
+          <button class="btn-premium" onclick="returnToIntro()" data-i18n="back">العودة للرئيسية</button>
+          <button class="btn-secondary" onclick="resetProgress()" style="color:var(--error); border-color:rgba(239,68,68,0.35);" id="st-reset">إعادة ضبط التقدم</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- NAME REGISTRATION MODAL -->
+  <div class="modal-backdrop" id="name-modal">
+    <div class="modal-box">
+      <div style="font-size: 36px; margin-bottom: 8px;">🏅</div>
+      <h3 style="font-size: 20px; color: var(--gold-lt); margin-bottom: 6px;" id="modal-title">سجّل اسمك قبل التحدي</h3>
+      <p style="font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.6;" id="modal-desc">سيتم حفظ نقاطك وترتيبك مع المشاركين وإعلان الفائز بأعلى نقاط.</p>
+      <form onsubmit="event.preventDefault(); confirmModalName();">
+        <input type="text" class="reg-input" id="modal-player-input" maxlength="28" style="width: 100%; margin-bottom: 12px; text-align: center;" placeholder="اكتب اسم المشارك..." />
+        <div class="recent-players" id="recent-players-modal" style="justify-content: center; margin-bottom: 14px;"></div>
+        <div style="display: flex; gap: 10px; justify-content: center;">
+          <button type="submit" class="btn-premium" id="modal-submit-btn">حفظ وبدء</button>
+          <button type="button" class="btn-secondary" onclick="closeNameModal()" id="modal-cancel-btn">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DEVELOPER MODAL -->
+  <div class="modal-backdrop" id="dev-modal" onclick="if(event.target===this) closeDevModal();">
+    <div class="modal-box" style="max-width: 420px;">
+      <img src="kassal-logo.png" alt="Kassal Media Club" style="height: 54px; width: auto; margin-bottom: 8px; filter: drop-shadow(0 2px 10px rgba(200,146,74,0.3));" />
+      <h3 style="font-size: 20px; color: var(--gold-lt); margin-bottom: 4px;" id="dev-modal-title">حساب المطور</h3>
+      <p style="font-size: 13px; color: var(--muted); margin-bottom: 8px;" id="dev-modal-club">نادي كسال ميديا · Kassal Media Club</p>
+
+      <a class="dev-handle-pill" id="dev-handle-link" href="https://t.me/Moh_lkh32" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+        <span>✈️</span>
+        <span id="dev-handle-text">@Moh_lkh32</span>
+      </a>
+
+      <div>
+        <div class="qr-frame" id="dev-qr-container"></div>
+      </div>
+      <div style="font-size: 12px; color: var(--muted); margin-bottom: 16px;" id="dev-qr-hint">امسح رمز الـ QR للانتقال مباشرة إلى حساب تيليجرام @Moh_lkh32</div>
+
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <a class="btn-premium" id="dev-open-btn" href="https://t.me/Moh_lkh32" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">✈️ فتح الحساب مباشرة</a>
+        <button type="button" class="btn-secondary" onclick="copyDevHandle()" id="dev-copy-btn">📋 نسخ اليوزر</button>
+        <button type="button" class="btn-secondary" onclick="downloadDevQR()" id="dev-dl-btn">⬇️ حفظ الـ QR</button>
+        <button type="button" class="btn-secondary" onclick="closeDevModal()" id="dev-close-btn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ach-popup" id="ach-popup">
+    <div class="ach-popup-icon" id="ach-popup-icon">🏆</div>
+    <div class="ach-popup-body">
+      <div class="ach-popup-title" id="ach-popup-title">ACHIEVEMENT</div>
+      <div class="ach-popup-name" id="ach-popup-name">إنجاز جديد!</div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ─── CENTRALIZED CATEGORIES REGISTRY ───
+    const CATEGORIES = [
+      // World & General Sciences (9 diverse topics)
+      { id: 'science',    group: 'world',   icon: '🔬', ar: 'العلوم والفضاء',           en: 'Science & Space',     g: '#38bdf8', gl: '#7dd3fc' },
+      { id: 'history',    group: 'world',   icon: '🏛️', ar: 'التاريخ والحضارات',        en: 'World History',       g: '#f59e0b', gl: '#fbbf24' },
+      { id: 'geography',  group: 'world',   icon: '🌍', ar: 'الجغرافيا والدول',         en: 'Geography & World',   g: '#10b981', gl: '#34d399' },
+      { id: 'tech',       group: 'world',   icon: '💻', ar: 'التقنية والذكاء الاصطناعي', en: 'Tech & AI',          g: '#8b5cf6', gl: '#a78bfa' },
+      { id: 'medicine',   group: 'world',   icon: '🧬', ar: 'الطب وجسم الإنسان',       en: 'Medicine & Body',     g: '#f43f5e', gl: '#fb7185' },
+      { id: 'literature', group: 'world',   icon: '✒️', ar: 'الأدب واللغة والفنون',     en: 'Literature & Arts',   g: '#ec4899', gl: '#f472b6' },
+      { id: 'sports',     group: 'world',   icon: '⚽', ar: 'الرياضة والبطولات',        en: 'Sports & Champions',  g: '#22c55e', gl: '#4ade80' },
+      { id: 'nature',     group: 'world',   icon: '🦁', ar: 'الطبيعة وعالم الحيوان',    en: 'Nature & Wildlife',   g: '#84cc16', gl: '#a3e635' },
+      { id: 'logic',      group: 'world',   icon: '🧩', ar: 'المنطق والرياضيات',       en: 'Logic & Math',        g: '#06b6d4', gl: '#22d3ee' },
+      { id: 'inventions', group: 'world',   icon: '💡', ar: 'الاختراعات والمكتشفون',    en: 'Inventions & Pioneers', g: '#eab308', gl: '#fde047' },
+      { id: 'economics',  group: 'world',   icon: '💼', ar: 'الاقتصاد والأعمال',        en: 'Economics & Business', g: '#14b8a6', gl: '#5eead4' },
+      { id: 'culture',    group: 'world',   icon: '🗽', ar: 'المعالم والثقافات العالمية', en: 'World Wonders & Cultures', g: '#fb923c', gl: '#fdba74' },
+      // Islamic & Heritage (6 topics)
+      { id: 'quran',      group: 'islamic', icon: '📖', ar: 'القرآن وعلومه',           en: 'Quran Studies',       g: '#3b82f6', gl: '#60a5fa' },
+      { id: 'seerah',     group: 'islamic', icon: '🎖️', ar: 'السيرة النبوية',          en: 'Prophetic Seerah',    g: '#d97706', gl: '#f59e0b' },
+      { id: 'fiqh',       group: 'islamic', icon: '⚖️', ar: 'الفقه الإسلامي',           en: 'Islamic Fiqh',        g: '#059669', gl: '#34d399' },
+      { id: 'prophets',   group: 'islamic', icon: '🌟', ar: 'قصص الأنبياء',            en: 'Stories of Prophets', g: '#eab308', gl: '#fde047' },
+      { id: 'aqeedah',    group: 'islamic', icon: '🕋', ar: 'العقيدة والتوحيد',         en: 'Creed & Tawheed',     g: '#a855f7', gl: '#c084fc' },
+      { id: 'general',    group: 'islamic', icon: '🌙', ar: 'الثقافة الإسلامية العامة', en: 'Islamic Culture',     g: '#c8924a', gl: '#e8b96e' }
+    ];
+    const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+    // ─── TRANSLATIONS ───
+    const locales = {
+      ar: {
+        'hi-score': 'أعلى نقاط', score: 'النقاط', title: 'MASAAR KNOWLEDGE', subtitle: 'مسار المعرفة الشامل',
+        'club-name': 'نادي كسال ميديا', 'dev-btn': 'المطور',
+        install: 'تثبيت التطبيق', back: 'العودة للرئيسية', retry: 'تحدي جديد', share: 'مشاركة',
+        daily: 'تحدي اليوم', marathon: 'ماراثون المعرفة', 'res-title': 'اكتمل التحدي',
+        'cat-all': 'تنوع شامل (من كل المواضيع)', 'cat-world': 'كوكتيل العلوم والمعارف العامة',
+        'diff-easy': 'سهل', 'diff-med': 'متوسط', 'diff-hard': 'صعب',
+        'btn-lb': 'لوحة المتصدرين والفائز', 'btn-stats': 'نقاط القوة والضعف',
+        next: 'السؤال التالي', finish: 'عرض النتائج', quest: 'سؤال',
+        fb_win: 'إجابة صحيحة', fb_loss: 'إجابة خاطئة — معلومة مفيدة'
+      },
+      en: {
+        'hi-score': 'Top Score', score: 'Score', title: 'MASAAR KNOWLEDGE', subtitle: 'Ultimate Knowledge Arena',
+        'club-name': 'Kassal Media Club', 'dev-btn': 'Dev',
+        install: 'Install App', back: 'Back to Home', retry: 'New Challenge', share: 'Share',
+        daily: 'Daily Challenge', marathon: 'Endless Marathon', 'res-title': 'Quest Complete',
+        'cat-all': 'All Topics Mix', 'cat-world': 'World & Sciences Mix (Non-Religious)',
+        'diff-easy': 'Easy', 'diff-med': 'Medium', 'diff-hard': 'Hard',
+        'btn-lb': 'Leaderboard & Winner', 'btn-stats': 'Strengths & Weaknesses',
+        next: 'Next Question', finish: 'Show Results', quest: 'Quest',
+        fb_win: 'Correct Answer', fb_loss: 'Incorrect — Useful Insight'
+      }
+    };
+    let currentLang = localStorage.getItem('masaar_lang') || 'ar';
+    let currentTopicFilter = 'all';
+    let currentDiff = 'easy';
+    let warpSpeed = 1;
+
+    // ─── THEME & AUDIO ───
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      document.getElementById('theme-btn').textContent = isLight ? '☀️' : '🌙';
+      localStorage.setItem('masaar_theme', isLight ? 'light' : 'dark');
+    }
+    if (localStorage.getItem('masaar_theme') === 'light') {
+      document.body.classList.add('light-mode');
+      window.addEventListener('DOMContentLoaded', () => {
+        const b = document.getElementById('theme-btn');
+        if (b) b.textContent = '☀️';
+      });
+    }
+
+    const AudioEngine = {
+      ctx: null, muted: false, ambientStarted: false, ambientGain: null, ambientTimer: null,
+      init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+      playTone(freq, duration, type = 'sine', vol = 0.08) {
+        if (this.muted) return;
+        this.init();
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+        g.gain.setValueAtTime(vol, this.ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+        osc.connect(g); g.connect(this.ctx.destination);
+        osc.start(); osc.stop(this.ctx.currentTime + duration);
+      },
+      correct() { this.playTone(523.25, 0.12); setTimeout(() => this.playTone(659.25, 0.25), 90); },
+      wrong() { this.playTone(130, 0.35, 'sawtooth', 0.12); },
+      click() { this.playTone(760, 0.04, 'sine', 0.04); },
+      achieve() { [523.25, 659.25, 783.99].forEach((f, i) => setTimeout(() => this.playTone(f, 0.18, 'triangle', 0.08), i * 95)); },
+      dream() {
+        if (this.muted || this.ambientStarted) return;
+        this.init();
+        if (!this.ctx) return;
+        this.ambientStarted = true;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(100, this.ctx.currentTime);
+        g.gain.setValueAtTime(0.015, this.ctx.currentTime);
+        osc.connect(g); g.connect(this.ctx.destination);
+        osc.start();
+        this.ambientGain = g;
+        this.ambientTimer = setInterval(() => {
+          if (!this.ctx || !this.ambientGain) return;
+          const targetVol = this.muted ? 0.0001 : 0.015;
+          this.ambientGain.gain.setTargetAtTime(targetVol, this.ctx.currentTime, 0.1);
+          osc.frequency.setTargetAtTime(100 + Math.sin(Date.now() / 2000) * 8, this.ctx.currentTime, 0.1);
+        }, 250);
+      }
+    };
+
+    function toggleMute() {
+      AudioEngine.muted = !AudioEngine.muted;
+      document.getElementById('mute-btn').textContent = AudioEngine.muted ? '🔇' : '🔊';
+      if (AudioEngine.ambientGain && AudioEngine.ctx) {
+        AudioEngine.ambientGain.gain.setTargetAtTime(AudioEngine.muted ? 0.0001 : 0.015, AudioEngine.ctx.currentTime, 0.05);
+      }
+    }
+
+    function applyThemeColors(g = '#c8924a', gl = '#e8b96e', border = 'rgba(200,146,74,0.2)') {
+      document.documentElement.style.setProperty('--gold', g);
+      document.documentElement.style.setProperty('--gold-lt', gl);
+      document.documentElement.style.setProperty('--border', border);
+    }
+
+    // ─── PARTICIPANT NAME & LEADERBOARD SYSTEM ───
+    let currentPlayer = localStorage.getItem('masaar_current_player') || '';
+    let pendingAction = null;
+    let lbMode = 'players';
+
+    function getLeaderboard() {
+      try { return JSON.parse(localStorage.getItem('masaar_leaderboard') || '[]'); }
+      catch { return []; }
+    }
+    function saveLeaderboard(list) {
+      localStorage.setItem('masaar_leaderboard', JSON.stringify(list));
+    }
+
+    function getRankedPlayers() {
+      const list = getLeaderboard();
+      const map = new Map();
+      for (const entry of list) {
+        const key = (entry.name || '').trim().toLowerCase();
+        if (!key) continue;
+        const prev = map.get(key);
+        if (!prev) {
+          map.set(key, { ...entry, rounds: 1 });
+        } else {
+          prev.rounds++;
+          if (entry.score > prev.score || (entry.score === prev.score && entry.acc > prev.acc)) {
+            map.set(key, { ...entry, rounds: prev.rounds });
+          }
+        }
+      }
+      return Array.from(map.values()).sort((a, b) => (b.score - a.score) || (b.acc - a.acc) || (b.ts - a.ts));
+    }
+
+    function getRankedRounds() {
+      return [...getLeaderboard()].sort((a, b) => (b.score - a.score) || (b.acc - a.acc) || (b.ts - a.ts));
+    }
+
+    function getTopWinner() {
+      const ranked = getRankedPlayers();
+      return ranked.length ? ranked[0] : null;
+    }
+
+    function getRecentPlayerNames() {
+      const names = [];
+      const seen = new Set();
+      if (currentPlayer) { names.push(currentPlayer); seen.add(currentPlayer.toLowerCase()); }
+      getLeaderboard().forEach(e => {
+        const n = (e.name || '').trim();
+        if (n && !seen.has(n.toLowerCase())) { seen.add(n.toLowerCase()); names.push(n); }
+      });
+      return names.slice(0, 6);
+    }
+
+    function setActivePlayer(name) {
+      currentPlayer = name.trim();
+      localStorage.setItem('masaar_current_player', currentPlayer);
+      renderPlayerUI();
+    }
+
+    function renderPlayerUI() {
+      const isAr = currentLang === 'ar';
+      const headerName = document.getElementById('header-player-name');
+      const introInput = document.getElementById('intro-player-input');
+      const regLabel = document.getElementById('reg-status-label');
+      const regBtn = document.getElementById('intro-reg-btn');
+
+      if (currentPlayer) {
+        headerName.textContent = currentPlayer;
+        regLabel.textContent = isAr ? `👤 المشارك المسجل: ${currentPlayer}` : `👤 Registered Player: ${currentPlayer}`;
+        regBtn.textContent = isAr ? 'تحديث الاسم' : 'Update';
+        if (introInput && !introInput.value) introInput.value = currentPlayer;
+      } else {
+        headerName.textContent = isAr ? 'سجّل اسمك' : 'Register Name';
+        regLabel.textContent = isAr ? '👤 سجّل اسمك للمنافسة وحفظ نتيجتك:' : '👤 Register your name to compete & save score:';
+        regBtn.textContent = isAr ? 'تسجيل' : 'Register';
+      }
+      if (introInput) introInput.placeholder = isAr ? 'اكتب اسم المشارك هنا...' : 'Enter participant name...';
+
+      // Recent chips
+      const recent = getRecentPlayerNames();
+      const renderChips = (containerId, onClickFn) => {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        if (!recent.length) { el.innerHTML = ''; return; }
+        el.innerHTML = `<span class="recent-lbl">${isAr ? 'مشاركون سابقون:' : 'Recent:'}</span>` +
+          recent.map(n => `<button type="button" class="player-chip ${n === currentPlayer ? 'active' : ''}" onclick="${onClickFn}('${escapeAttr(n)}')">${escapeHtml(n)}</button>`).join('');
+      };
+      renderChips('recent-players-intro', 'selectRecentPlayer');
+      renderChips('recent-players-modal', 'selectModalPlayer');
+
+      // Winner preview on Intro
+      const winner = getTopWinner();
+      const strip = document.getElementById('intro-winner-strip');
+      if (winner && strip) {
+        strip.style.display = 'flex';
+        document.getElementById('intro-winner-text').innerHTML = isAr
+          ? `👑 <strong>الفائز المتصدر:</strong> <span style="color:var(--gold-lt);font-weight:700;">${escapeHtml(winner.name)}</span> — <strong>${winner.score}</strong> نقطة`
+          : `👑 <strong>Current Winner:</strong> <span style="color:var(--gold-lt);font-weight:700;">${escapeHtml(winner.name)}</span> — <strong>${winner.score}</strong> pts`;
+        document.getElementById('intro-lb-btn').textContent = isAr ? 'عرض الترتيب 🏆' : 'Rankings 🏆';
+      } else if (strip) {
+        strip.style.display = 'none';
+      }
+
+      // Header Top Score
+      document.getElementById('high-score').textContent = winner ? winner.score : (localStorage.getItem('masaar_h') || 0);
+    }
+
+    function registerPlayerFromIntro() {
+      const inp = document.getElementById('intro-player-input');
+      const val = inp.value.trim();
+      if (!val) {
+        showToast(currentLang === 'ar' ? 'يرجى كتابة اسم المشارك أولاً' : 'Please enter a participant name');
+        inp.focus();
+        return;
+      }
+      setActivePlayer(val);
+      AudioEngine.click();
+      showToast(currentLang === 'ar' ? `مرحباً ${val}! تم تسجيل اسمك` : `Welcome ${val}! Registered`);
+    }
+
+    function selectRecentPlayer(name) {
+      document.getElementById('intro-player-input').value = name;
+      setActivePlayer(name);
+      AudioEngine.click();
+    }
+
+    function selectModalPlayer(name) {
+      document.getElementById('modal-player-input').value = name;
+      confirmModalName();
+    }
+
+    function openNameModal(action = null) {
+      pendingAction = action;
+      const isAr = currentLang === 'ar';
+      document.getElementById('modal-title').textContent = isAr ? 'سجّل اسم المشارك' : 'Register Participant Name';
+      document.getElementById('modal-desc').textContent = isAr
+        ? 'يتم حفظ النقاط وترتيب جميع المشاركين وإعلان الفائز بأعلى عدد من النقاط.'
+        : 'Your score is ranked against all participants to crown the top winner.';
+      document.getElementById('modal-submit-btn').textContent = action
+        ? (isAr ? 'حفظ وبدء التحدي' : 'Save & Start')
+        : (isAr ? 'حفظ الاسم' : 'Save Name');
+      document.getElementById('modal-cancel-btn').textContent = isAr ? 'إلغاء' : 'Cancel';
+      const inp = document.getElementById('modal-player-input');
+      inp.placeholder = isAr ? 'اكتب اسم المشارك...' : 'Participant name...';
+      inp.value = action ? '' : currentPlayer;
+      renderPlayerUI();
+      document.getElementById('name-modal').classList.add('open');
+      setTimeout(() => inp.focus(), 80);
+    }
+
+    function closeNameModal() {
+      document.getElementById('name-modal').classList.remove('open');
+      pendingAction = null;
+    }
+
+    function confirmModalName() {
+      const inp = document.getElementById('modal-player-input');
+      const val = inp.value.trim();
+      if (!val) {
+        showToast(currentLang === 'ar' ? 'يرجى إدخال الاسم للمتابعة' : 'Please enter a name');
+        inp.focus();
+        return;
+      }
+      setActivePlayer(val);
+      document.getElementById('intro-player-input').value = val;
+      const action = pendingAction;
+      closeNameModal();
+      if (action) runQuizAction(action);
+    }
+
+    function switchParticipant() {
+      AudioEngine.click();
+      returnToIntro();
+      setTimeout(() => openNameModal(null), 260);
+    }
+
+    function tryStartQuiz(target) {
+      AudioEngine.click();
+      // Sync from intro input if user typed without clicking "Register"
+      const introVal = (document.getElementById('intro-player-input')?.value || '').trim();
+      if (introVal && introVal !== currentPlayer) setActivePlayer(introVal);
+
+      if (!currentPlayer) {
+        openNameModal(target);
+        return;
+      }
+      runQuizAction(target);
+    }
+
+    function runQuizAction(target) {
+      if (target === 'daily') initDaily();
+      else if (target === 'marathon') initMarathon();
+      else initQuiz(target);
+    }
+
+    // ─── RENDERING INTRO CATEGORIES ───
+    function setTopicFilter(group, btn) {
+      currentTopicFilter = group;
+      document.querySelectorAll('.topic-tabs .topic-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      AudioEngine.click();
+      renderIntroCategories();
+    }
+
+    function getCatLabel(catId) {
+      if (catId === 'all') return currentLang === 'ar' ? 'تنوع شامل' : 'All Topics';
+      if (catId === 'world') return currentLang === 'ar' ? 'العلوم والمعارف العامة' : 'World & Sciences';
+      if (catId === 'daily') return currentLang === 'ar' ? 'تحدي اليوم' : 'Daily Challenge';
+      if (catId === 'marathon') return currentLang === 'ar' ? 'ماراثون المعرفة' : 'Marathon';
+      const c = CAT_MAP[catId];
+      return c ? (currentLang === 'ar' ? `${c.icon} ${c.ar}` : `${c.icon} ${c.en}`) : catId;
+    }
+
+    function renderIntroCategories() {
+      const grid = document.getElementById('intro-cat-grid');
+      if (!grid) return;
+      const isAr = currentLang === 'ar';
+
+      const worldCount = allQ.filter(q => CAT_MAP[q.cat]?.group === 'world').length;
+      const worldCatsCount = CATEGORIES.filter(c => c.group === 'world').length;
+      const islamicCatsCount = CATEGORIES.filter(c => c.group === 'islamic').length;
+      document.getElementById('count-all').textContent = `${allQ.length} ${isAr ? 'سؤالاً' : 'Qs'}`;
+      document.getElementById('count-world').textContent = `${worldCount} ${isAr ? 'سؤالاً' : 'Qs'}`;
+      document.getElementById('tab-all').textContent = isAr ? `كل المواضيع (${CATEGORIES.length})` : `All Topics (${CATEGORIES.length})`;
+      document.getElementById('tab-world').textContent = isAr ? `🌍 علوم ومعارف عامة (${worldCatsCount})` : `🌍 World & Sciences (${worldCatsCount})`;
+      document.getElementById('tab-islamic').textContent = isAr ? `🕌 الثقافة الإسلامية (${islamicCatsCount})` : `🕌 Islamic Studies (${islamicCatsCount})`;
+
+      const filtered = currentTopicFilter === 'all'
+        ? CATEGORIES
+        : CATEGORIES.filter(c => c.group === currentTopicFilter);
+
+      grid.innerHTML = filtered.map(c => {
+        const count = allQ.filter(q => q.cat === c.id).length;
+        const s = catStats[c.id] || { c: 0, w: 0 };
+        const total = s.c + s.w;
+        const pct = total > 0 ? Math.round((s.c / total) * 100) : 0;
+        return `
+          <button class="cat-btn" onclick="tryStartQuiz('${c.id}')" style="border-color: ${c.g}33;">
+            <span class="cat-icon">${c.icon}</span>
+            <span>${isAr ? c.ar : c.en}</span>
+            <span class="cat-count">${count} ${isAr ? 'سؤال' : 'Qs'}${total > 0 ? ` · ${pct}%` : ''}</span>
+            <div class="cat-prog-bar"><div class="cat-prog-fill" style="width:${pct}%"></div></div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ─── LANGUAGE & LOCALES ───
+    function toggleLang() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('masaar_lang', currentLang);
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.lang = currentLang;
+      document.getElementById('lang-btn').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (locales[currentLang][key]) el.textContent = locales[currentLang][key];
+      });
+      renderLevelBadge();
+      renderPlayerUI();
+      renderIntroCategories();
+      updateDevModalLanguage();
+      if (document.getElementById('stats').classList.contains('active')) renderStatsView();
+      if (document.getElementById('leaderboard').classList.contains('active')) renderLeaderboardView();
+    }
+
+    function setDiff(d, btn) {
+      currentDiff = d;
+      document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      AudioEngine.click();
+    }
+
+    // ─── CANVAS STARFIELD ───
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    class Star {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = (Math.random() - 0.5) * canvas.width * 2;
+        this.y = (Math.random() - 0.5) * canvas.height * 2;
+        this.z = Math.random() * canvas.width || 1;
+      }
+      update() {
+        this.z -= (1.8 * warpSpeed);
+        if (this.z <= 1) this.reset();
+      }
+      draw() {
+        const x = (this.x / this.z) * 200 + canvas.width / 2;
+        const y = (this.y / this.z) * 200 + canvas.height / 2;
+        const s = Math.max(0.4, (1 - this.z / canvas.width) * 2.6);
+        if (x < 0 || x > canvas.width || y < 0 || y > canvas.height) return;
+        const isLight = document.body.classList.contains('light-mode');
+        ctx.fillStyle = isLight ? 'rgba(139,69,19,0.55)' : 'rgba(255,255,255,0.85)';
+        ctx.beginPath(); ctx.arc(x, y, s, 0, Math.PI * 2); ctx.fill();
+        if (warpSpeed > 2) {
+          ctx.strokeStyle = isLight ? `rgba(160,82,45,${Math.min(0.5, (warpSpeed - 1) / 14)})` : `rgba(255,255,255,${Math.min(0.6, (warpSpeed - 1) / 14)})`;
+          ctx.lineWidth = s;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo((this.x / (this.z + 18)) * 200 + canvas.width / 2, (this.y / (this.z + 18)) * 200 + canvas.height / 2);
+          ctx.stroke();
+        }
+      }
+    }
+    function initCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 320 }, () => new Star());
+    }
+    function drawBg() {
+      ctx.fillStyle = document.body.classList.contains('light-mode') ? '#F5EAD4' : '#050507';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => { s.update(); s.draw(); });
+      requestAnimationFrame(drawBg);
+    }
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    drawBg();
+
+    // ─── LEVELS & ACHIEVEMENTS ───
+    const LEVELS = [
+      { min: 0,     max: 499,      name: 'مبتدئ',     nameEn: 'Novice',        icon: '📖' },
+      { min: 500,   max: 1999,     name: 'طالب علم',  nameEn: 'Scholar',       icon: '🎓' },
+      { min: 2000,  max: 4999,     name: 'مؤرخ',      nameEn: 'Historian',     icon: '📜' },
+      { min: 5000,  max: 9999,     name: 'عالم',       nameEn: 'Sage',          icon: '⚗️' },
+      { min: 10000, max: Infinity, name: 'المارشال',  nameEn: 'Grand Marshal', icon: '🏆' }
+    ];
+    let totalXP = parseInt(localStorage.getItem('masaar_xp') || '0', 10);
+
+    function renderLevelBadge() {
+      const lvl = LEVELS.find(l => totalXP >= l.min && totalXP <= l.max) || LEVELS[0];
+      const idx = LEVELS.indexOf(lvl);
+      const nextLvl = LEVELS[idx + 1];
+      document.getElementById('level-name').textContent = `${lvl.icon} ${currentLang === 'ar' ? lvl.name : lvl.nameEn}`;
+      const pct = nextLvl ? ((totalXP - lvl.min) / (nextLvl.min - lvl.min)) * 100 : 100;
+      document.getElementById('level-xp-fill').style.width = Math.min(pct, 100) + '%';
+    }
+
+    const ACHIEVEMENTS = [
+      { id: 'first',       icon: '🌱', name: 'الخطوة الأولى',    nameEn: 'First Step',      cond: s => s.totalAnswered >= 1 },
+      { id: 'perfect',     icon: '💎', name: 'علامة كاملة',      nameEn: 'Flawless',        cond: s => s.correct === sessionQ.length && sessionQ.length >= 10 },
+      { id: 'streak5',     icon: '🔥', name: 'سلسلة نارية',      nameEn: 'On Fire',         cond: s => s.maxStreak >= 5 },
+      { id: 'nohints',     icon: '🧠', name: 'الخبير',           nameEn: 'No Hints',        cond: s => s.hintsUsed === 0 && s.correct >= 8 },
+      { id: 'speed',       icon: '⚡', name: 'الصاعقة',          nameEn: 'Lightning',       cond: s => s.avgTimeLeft >= 12 && s.correct >= 8 },
+      { id: 'master',      icon: '🏆', name: 'المارشال الأكبر', nameEn: 'Grand Master',    cond: s => s.correct >= 14 },
+      { id: 'comeback',    icon: '🦅', name: 'العودة الملحمية',  nameEn: 'The Comeback',    cond: s => s.maxStreakAfterWrong >= 3 },
+      { id: 'polymath',    icon: '🌐', name: 'الموسوعي',         nameEn: 'Polymath',        cond: () => Object.values(catStats).filter(x => (x.c + x.w) > 0).length >= 5 },
+      { id: 'winner1',     icon: '👑', name: 'المتصدر الأول',    nameEn: 'Top Winner',      cond: () => { const w = getTopWinner(); return w && currentPlayer && w.name.toLowerCase() === currentPlayer.toLowerCase(); } },
+      { id: 'no_lifeline', icon: '🧘', name: 'الصابر',           nameEn: 'Pure Skill',      cond: s => s.hintsUsed === 0 && !s.used5050 && !s.usedTime && sessionQ.length >= 10 }
+    ];
+
+    let unlockedAchs = new Set(JSON.parse(localStorage.getItem('masaar_achs') || '[]'));
+    let achPopupQueue = [];
+    let achPopupRunning = false;
+
+    function checkAchievements() {
+      ACHIEVEMENTS.forEach(a => {
+        if (!unlockedAchs.has(a.id) && a.cond(gameStats)) {
+          unlockedAchs.add(a.id);
+          achPopupQueue.push(a);
+        }
+      });
+      localStorage.setItem('masaar_achs', JSON.stringify([...unlockedAchs]));
+      if (!achPopupRunning) drainAchQueue();
+    }
+    function drainAchQueue() {
+      if (!achPopupQueue.length) { achPopupRunning = false; return; }
+      achPopupRunning = true;
+      AudioEngine.achieve();
+      const a = achPopupQueue.shift();
+      document.getElementById('ach-popup-icon').textContent = a.icon;
+      document.getElementById('ach-popup-title').textContent = currentLang === 'ar' ? '🎖️ إنجاز جديد' : 'Achievement Unlocked';
+      document.getElementById('ach-popup-name').textContent = currentLang === 'ar' ? a.name : a.nameEn;
+      const popup = document.getElementById('ach-popup');
+      popup.classList.add('show');
+      setTimeout(() => { popup.classList.remove('show'); setTimeout(drainAchQueue, 450); }, 2800);
+    }
+    function renderAchStrip(targetId = 'ach-strip') {
+      document.getElementById(targetId).innerHTML = ACHIEVEMENTS.map(a =>
+        `<div class="ach-chip ${unlockedAchs.has(a.id) ? 'unlocked' : ''}">${a.icon} ${currentLang === 'ar' ? a.name : a.nameEn}</div>`
+      ).join('');
+    }
+
+    // ─── STATS & DATA LOADING ───
+    let catStats = {};
+    function loadCatStats() {
+      const saved = JSON.parse(localStorage.getItem('masaar_cat_stats') || '{}');
+      catStats = {};
+      CATEGORIES.forEach(c => {
+        catStats[c.id] = saved[c.id] ? { c: saved[c.id].c || 0, w: saved[c.id].w || 0 } : { c: 0, w: 0 };
+      });
+    }
+    loadCatStats();
+
+    let allQ = [];
+    let sessionQ = [];
+    let currentQIndex = 0;
+    let activeCatId = 'all';
+    let score = 0;
+    let streak = 0;
+    let timer = null;
+    let timeLeft = 20;
+    let totalQuestionTime = 20;
+    let typewriterTimer = null;
+    let isBusy = false;
+    let isDailySession = false;
+    let isMarathon = false;
+    let lives = 3;
+    let progressHistory = [];
+    let gameStats = {};
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function mapQuestion(item) {
+      const isAr = currentLang === 'ar';
+      return {
+        q: isAr ? item.q : (item.qen || item.q),
+        opts: isAr ? item.opts : (item.optsen || item.opts),
+        c: item.c,
+        exp: isAr ? item.exp : (item.expen || item.exp),
+        hint: isAr ? (item.hint || '...') : (item.hinten || item.hint || '...'),
+        cat: item.cat,
+        diff: item.diff || 'med'
+      };
+    }
+
+    function balancedSample(pool, count) {
+      const byCat = {};
+      shuffleArray(pool).forEach(item => {
+        if (!byCat[item.cat]) byCat[item.cat] = [];
+        byCat[item.cat].push(item);
+      });
+      const keys = shuffleArray(Object.keys(byCat));
+      const picked = [];
+      let round = 0;
+      while (picked.length < count && keys.length) {
+        let addedInRound = false;
+        for (const k of keys) {
+          if (byCat[k][round]) {
+            picked.push(byCat[k][round]);
+            addedInRound = true;
+            if (picked.length >= count) break;
+          }
+        }
+        if (!addedInRound) break;
+        round++;
+      }
+      return shuffleArray(picked);
+    }
+
+    async function loadData() {
+      if (window.MASAAR_QUESTIONS && Array.isArray(window.MASAAR_QUESTIONS)) {
+        allQ = window.MASAAR_QUESTIONS;
+      } else {
+        try {
+          const res = await fetch('questions.json');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          allQ = await res.json();
+        } catch {
+          allQ = [
+            { cat: 'science', diff: 'easy', q: 'ما هو أقرب كوكب إلى الشمس؟', qen: 'Which planet is closest to the Sun?', opts: ['عطارد', 'الزهرة', 'المريخ', 'الأرض'], optsen: ['Mercury', 'Venus', 'Mars', 'Earth'], c: 0, exp: 'عطارد أقرب كوكب إلى الشمس.', expen: 'Mercury is the closest planet.', hint: 'أصغر كوكب', hinten: 'Smallest planet' }
+          ];
+        }
+      }
+      applyLanguage();
+    }
+
+    function resetGameStats() {
+      gameStats = {
+        correct: 0, wrong: 0, hintsUsed: 0, used5050: false, usedTime: false,
+        maxStreak: 0, currentStreak: 0,
+        maxStreakAfterWrong: 0, currentStreakAfterWrong: 0, hadWrong: false,
+        totalAnswered: 0, totalTimeLeft: 0,
+        get avgTimeLeft() { return this.totalAnswered ? this.totalTimeLeft / this.totalAnswered : 0; }
+      };
+    }
+
+    function recordAnswer(correct, tLeft) {
+      gameStats.totalAnswered++;
+      gameStats.totalTimeLeft += Math.max(0, tLeft);
+      if (correct) {
+        gameStats.correct++;
+        gameStats.currentStreak++;
+        gameStats.maxStreak = Math.max(gameStats.maxStreak, gameStats.currentStreak);
+        if (gameStats.hadWrong) {
+          gameStats.currentStreakAfterWrong++;
+          gameStats.maxStreakAfterWrong = Math.max(gameStats.maxStreakAfterWrong, gameStats.currentStreakAfterWrong);
+        }
+      } else {
+        gameStats.wrong++;
+        gameStats.currentStreak = 0;
+        gameStats.currentStreakAfterWrong = 0;
+        gameStats.hadWrong = true;
+      }
+    }
+
+    // ─── QUIZ INITIALIZERS ───
+    function getDailySeed() {
+      const d = new Date();
+      return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    }
+    function seededShuffle(arr, seed) {
+      const a = [...arr]; let s = seed >>> 0;
+      for (let i = a.length - 1; i > 0; i--) {
+        s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+        const j = s % (i + 1);
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startSession(questions, catId) {
+      sessionQ = questions;
+      activeCatId = catId;
+      score = 0;
+      streak = 0;
+      currentQIndex = 0;
+      warpSpeed = 1;
+      progressHistory = [];
+      resetGameStats();
+      resetLifelines();
+      document.getElementById('game').classList.remove('streak-3', 'streak-4', 'streak-5');
+      document.getElementById('game-cat-pill').textContent = getCatLabel(catId);
+      updateStats();
+      AudioEngine.dream();
+      switchView('game');
+      startQuestion();
+    }
+
+    function initDaily() {
+      if (!allQ.length) return;
+      isDailySession = true; isMarathon = false;
+      applyThemeColors();
+      const picked = seededShuffle(allQ, getDailySeed()).slice(0, 15).map(mapQuestion);
+      startSession(picked, 'daily');
+      showToast(currentLang === 'ar' ? '🌟 تحدي اليوم الموحد' : '🌟 Daily Challenge');
+    }
+
+    function initMarathon() {
+      if (!allQ.length) return;
+      isDailySession = false; isMarathon = true; lives = 3;
+      applyThemeColors('#e84118', '#ff7f50', 'rgba(232,65,24,0.22)');
+      const picked = balancedSample(allQ, 45).map(mapQuestion);
+      startSession(picked, 'marathon');
+      showToast(currentLang === 'ar' ? '♾️ الماراثون! لديك 3 محاولات' : '♾️ Marathon! 3 Lives');
+    }
+
+    async function initQuiz(cat) {
+      if (!allQ.length) return;
+      isDailySession = false; isMarathon = false;
+      const meta = CAT_MAP[cat];
+      if (meta) applyThemeColors(meta.g, meta.gl, `${meta.g}38`);
+      else if (cat === 'world') applyThemeColors('#38bdf8', '#7dd3fc', 'rgba(56,189,248,0.25)');
+      else applyThemeColors();
+
+      let pool;
+      if (cat === 'all') pool = allQ;
+      else if (cat === 'world') pool = allQ.filter(q => CAT_MAP[q.cat]?.group === 'world');
+      else pool = allQ.filter(q => q.cat === cat);
+
+      let diffPool = pool.filter(q => q.diff === currentDiff);
+      if (diffPool.length < 15) diffPool = pool;
+
+      const picked = (cat === 'all' || cat === 'world')
+        ? balancedSample(diffPool, 15)
+        : shuffleArray(diffPool).slice(0, 15);
+
+      startSession(picked.map(mapQuestion), cat);
+    }
+
+    // ─── QUESTION LIFECYCLE ───
+    function renderProgress() {
+      const track = document.getElementById('progress-track');
+      track.innerHTML = Array.from({ length: sessionQ.length }, (_, i) => {
+        const cls = i < progressHistory.length ? progressHistory[i] : (i === currentQIndex ? 'current' : '');
+        return `<div class="prog-dot ${cls}"></div>`;
+      }).join('');
+    }
+
+    function startQuestion() {
+      if (typewriterTimer) { clearTimeout(typewriterTimer); typewriterTimer = null; }
+      const q = sessionQ[currentQIndex];
+      isBusy = false;
+      document.getElementById('feedback').style.display = 'none';
+      document.getElementById('fb-msg').textContent = '';
+
+      if (isMarathon) {
+        document.getElementById('q-counter').textContent = '❤️'.repeat(Math.max(0, lives));
+      } else {
+        document.getElementById('q-counter').textContent = `${locales[currentLang].quest} ${currentQIndex + 1} / ${sessionQ.length}`;
+      }
+
+      document.getElementById('q-text').innerHTML = q.q;
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+
+      const shuffledOpts = shuffleArray(q.opts.map((text, i) => ({ text, isC: i === q.c })));
+      shuffledOpts.forEach((opt, idx) => {
+        const b = document.createElement('button');
+        b.className = 'option';
+        b.dataset.correct = opt.isC ? '1' : '0';
+        b.innerHTML = `<span class="opt-key">${idx + 1}</span><span>${escapeHtml(opt.text)}</span>`;
+        b.onclick = () => checkAns(b, opt.isC);
+        grid.appendChild(b);
+      });
+
+      renderProgress();
+      startTimer();
+    }
+
+    function syncTimerBar(seconds) {
+      const bar = document.getElementById('timer-bar');
+      const pill = document.getElementById('timer-pill');
+      pill.textContent = `⏱️ ${seconds}s`;
+      pill.classList.toggle('danger', seconds <= 5);
+      bar.classList.toggle('danger', seconds <= 5);
+      bar.style.transition = 'none';
+      bar.style.transform = `scaleX(${Math.min(1, seconds / totalQuestionTime)})`;
+      void bar.offsetWidth;
+      bar.style.transition = `transform ${seconds}s linear`;
+      requestAnimationFrame(() => { bar.style.transform = 'scaleX(0)'; });
+    }
+
+    function startTimer() {
+      const timeMap = { easy: 30, med: 20, hard: 14 };
+      timeLeft = isMarathon ? Math.max(7, 18 - Math.floor(streak * 1.5)) : timeMap[currentDiff];
+      totalQuestionTime = timeLeft;
+
+      clearInterval(timer);
+      syncTimerBar(timeLeft);
+
+      timer = setInterval(() => {
+        timeLeft--;
+        const pill = document.getElementById('timer-pill');
+        pill.textContent = `⏱️ ${Math.max(0, timeLeft)}s`;
+        if (timeLeft <= 5) {
+          pill.classList.add('danger');
+          document.getElementById('timer-bar').classList.add('danger');
+        }
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          checkAns(null, false);
+        }
+      }, 1000);
+    }
+
+    function checkAns(btn, isC) {
+      if (isBusy) return;
+      isBusy = true;
+      clearInterval(timer);
+
+      const bar = document.getElementById('timer-bar');
+      const computedScale = totalQuestionTime > 0 ? Math.max(0, timeLeft / totalQuestionTime) : 0;
+      bar.style.transition = 'none';
+      bar.style.transform = `scaleX(${computedScale})`;
+
+      document.querySelectorAll('.option').forEach(b => b.disabled = true);
+      const q = sessionQ[currentQIndex];
+      const isTimeout = btn === null;
+      q.userC = isTimeout ? 'timeout' : isC;
+      q.userOpt = isTimeout
+        ? (currentLang === 'ar' ? 'انتهى الوقت' : 'Time out')
+        : btn.querySelector('span:last-child').textContent;
+
+      let pointsEarned = 0;
+      if (isC) {
+        AudioEngine.correct();
+        if (btn) { btn.classList.add('correct'); spawnParticles(btn); }
+        const oldStreak = streak;
+        streak = Math.min(streak + 1, 5);
+        const baseMap = { easy: 20, med: 30, hard: 45 };
+        const base = baseMap[q.diff] || 25;
+        const mult = 1 + (streak - 1) * 0.25;
+        pointsEarned = Math.round((base + Math.max(0, timeLeft) * 2) * mult);
+        score += pointsEarned;
+
+        if (q.cat && catStats[q.cat]) catStats[q.cat].c++;
+        recordAnswer(true, timeLeft);
+        progressHistory.push('correct');
+
+        const gameCard = document.getElementById('game');
+        gameCard.classList.remove('streak-3', 'streak-4', 'streak-5');
+        if (streak >= 3) gameCard.classList.add(`streak-${streak}`);
+        warpSpeed = 1 + streak * 1.2;
+
+        if (streak === 5 && oldStreak === 4) {
+          const banner = document.getElementById('ultra-banner');
+          banner.classList.add('show');
+          setTimeout(() => banner.classList.remove('show'), 1400);
+        }
+      } else {
+        AudioEngine.wrong();
+        if (btn) btn.classList.add('wrong');
+        streak = 0;
+        warpSpeed = 1;
+        document.getElementById('game').classList.remove('streak-3', 'streak-4', 'streak-5');
+        if (q.cat && catStats[q.cat]) catStats[q.cat].w++;
+        recordAnswer(false, timeLeft);
+        if (isMarathon) lives--;
+        progressHistory.push(isTimeout ? 'timeout' : 'wrong');
+        document.querySelectorAll('.option').forEach(b => {
+          if (b.dataset.correct === '1') b.classList.add('correct');
+        });
+      }
+
+      localStorage.setItem('masaar_cat_stats', JSON.stringify(catStats));
+      renderProgress();
+      updateStats();
+      showFeedback(isC, pointsEarned);
+    }
+
+    function showFeedback(win, pointsEarned) {
+      const fb = document.getElementById('feedback');
+      fb.style.display = 'block';
+      const titleEl = document.getElementById('fb-title');
+      if (win) {
+        titleEl.textContent = `${locales[currentLang].fb_win} (+${pointsEarned} ${currentLang === 'ar' ? 'نقطة' : 'pts'})`;
+        titleEl.style.color = 'var(--success)';
+      } else {
+        titleEl.textContent = locales[currentLang].fb_loss;
+        titleEl.style.color = '#f87171';
+      }
+
+      const msgEl = document.getElementById('fb-msg');
+      msgEl.textContent = '';
+      const text = sessionQ[currentQIndex].exp || '';
+      let i = 0;
+      function type() {
+        if (i < text.length) {
+          msgEl.textContent += text.charAt(i);
+          i++;
+          typewriterTimer = setTimeout(type, 12);
+        }
+      }
+      type();
+
+      const hasNext = isMarathon ? (lives > 0 && currentQIndex < sessionQ.length - 1) : (currentQIndex < sessionQ.length - 1);
+      document.getElementById('next-btn').textContent = hasNext ? locales[currentLang].next : locales[currentLang].finish;
+    }
+
+    function goNext() {
+      if (typewriterTimer) { clearTimeout(typewriterTimer); typewriterTimer = null; }
+      AudioEngine.click();
+      currentQIndex++;
+      const hasNext = isMarathon ? (lives > 0 && currentQIndex < sessionQ.length) : (currentQIndex < sessionQ.length);
+      if (hasNext) startQuestion();
+      else showResults();
+    }
+
+    // ─── RESULTS & WINNER ANNOUNCEMENT ───
+    function showResults() {
+      applyThemeColors();
+      switchView('results');
+
+      const isAr = currentLang === 'ar';
+      const answeredCount = gameStats.totalAnswered || sessionQ.length;
+      const acc = answeredCount ? Math.round((gameStats.correct / answeredCount) * 100) : 0;
+
+      // Animate score
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(score / 25));
+      const scoreEl = document.getElementById('res-score');
+      const iv = setInterval(() => {
+        cur = Math.min(score, cur + step);
+        scoreEl.textContent = cur;
+        if (cur >= score) clearInterval(iv);
+      }, 24);
+
+      const playerName = currentPlayer || (isAr ? 'مشارك' : 'Player');
+      let rankBadge = '';
+      if (acc === 100) rankBadge = isAr ? 'أداء أسطوري 🏆' : 'Legendary 🏆';
+      else if (acc >= 80) rankBadge = isAr ? 'متفوق 🎓' : 'Master 🎓';
+      else if (acc >= 50) rankBadge = isAr ? 'جيد جداً 📖' : 'Scholar 📖';
+      else rankBadge = isAr ? 'محاولة طيبة 🌱' : 'Challenger 🌱';
+
+      document.getElementById('res-player-rank').textContent = `${playerName} · ${rankBadge}`;
+      document.getElementById('rs-correct').textContent = `${gameStats.correct}/${answeredCount}`;
+      document.getElementById('rs-streak').textContent = `×${gameStats.maxStreak}`;
+      document.getElementById('rs-acc').textContent = `${acc}%`;
+      document.getElementById('rs-correct-lbl').textContent = isAr ? 'صحيح' : 'Correct';
+      document.getElementById('rs-streak-lbl').textContent = isAr ? 'أعلى سلسلة' : 'Best Streak';
+      document.getElementById('rs-acc-lbl').textContent = isAr ? 'الدقة' : 'Accuracy';
+      document.getElementById('btn-switch-player').textContent = isAr ? 'مشارك آخر' : 'Switch Player';
+      document.getElementById('btn-review-lbl').textContent = isAr ? 'مراجعة الإجابات' : 'Review Answers';
+
+      // Save score to Leaderboard
+      const prevWinner = getTopWinner();
+      const lb = getLeaderboard();
+      lb.push({
+        id: Date.now() + Math.random(),
+        name: playerName,
+        score,
+        correct: gameStats.correct,
+        total: answeredCount,
+        acc,
+        cat: activeCatId,
+        diff: currentDiff,
+        ts: Date.now(),
+        date: new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-US')
+      });
+      saveLeaderboard(lb);
+
+      // XP & Achievements
+      const xpGain = score + gameStats.correct * 5;
+      totalXP += xpGain;
+      localStorage.setItem('masaar_xp', totalXP);
+      if (score > parseInt(localStorage.getItem('masaar_h') || '0', 10)) {
+        localStorage.setItem('masaar_h', score);
+      }
+      renderLevelBadge();
+      if (xpGain > 0) setTimeout(() => showToast(`+${xpGain} XP`), 700);
+      checkAchievements();
+      renderAchStrip('ach-strip');
+
+      // Rank & Winner display
+      const rankedPlayers = getRankedPlayers();
+      const topWinner = rankedPlayers[0];
+      const isNewTopWinner = topWinner && topWinner.name.toLowerCase() === playerName.toLowerCase() && score >= topWinner.score && (!prevWinner || score > prevWinner.score);
+
+      renderWinnerSpotlight('res-winner-spotlight', topWinner, isNewTopWinner);
+      document.getElementById('res-lb-title').textContent = isAr ? '🏆 ترتيب المشاركين حسب النقاط' : '🏆 Participants Ranking by Score';
+      renderRankingsList('res-lb-list', rankedPlayers.slice(0, 8), playerName);
+
+      document.getElementById('res-msg').textContent = isNewTopWinner
+        ? (isAr ? `🎉 إنجاز رائع يا ${playerName}! تصدّرت قائمة المشاركين بأكبر عدد من النقاط.` : `🎉 Congratulations ${playerName}! You hold the #1 highest score!`)
+        : (isAr ? 'تم تسجيل نقاطك وترتيبك بنجاح. ادعُ مشاركاً آخر لمحاولة تحطيم النتيجة!' : 'Your score is saved and ranked. Invite another participant to challenge the record!');
+
+      renderPlayerUI();
+      renderIntroCategories();
+    }
+
+    function renderWinnerSpotlight(containerId, winner, celebrate = false) {
+      const el = document.getElementById(containerId);
+      const isAr = currentLang === 'ar';
+      if (!winner) {
+        el.innerHTML = `<div class="winner-crown">👑</div><div class="winner-name">${isAr ? 'لا يوجد متصدرون بعد' : 'No scores recorded yet'}</div>`;
+        return;
+      }
+      el.innerHTML = `
+        <div class="winner-crown">${celebrate ? '👑🎉' : '👑'}</div>
+        <div class="winner-tag">${isAr ? 'الفائز صاحب أكبر عدد من النقاط' : 'Winner — Highest Score'}</div>
+        <div class="winner-name">${escapeHtml(winner.name)}</div>
+        <div class="winner-score-line">${winner.score} ${isAr ? 'نقطة' : 'pts'} · ${winner.acc}% ${isAr ? 'دقة' : 'acc'} · ${getCatLabel(winner.cat)}</div>
+      `;
+    }
+
+    function renderRankingsList(containerId, rows, highlightName = currentPlayer) {
+      const el = document.getElementById(containerId);
+      const isAr = currentLang === 'ar';
+      if (!rows.length) {
+        el.innerHTML = `<div style="padding:20px; color:var(--muted);">${isAr ? 'لم يتم تسجيل نتائج بعد. ابدأ اللعب لتسجيل أول سكور!' : 'No scores yet. Play a round to get started!'}</div>`;
+        return;
+      }
+      el.innerHTML = rows.map((r, i) => {
+        const medal = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `#${i + 1}`));
+        const isCurrent = highlightName && r.name.toLowerCase() === highlightName.toLowerCase();
+        const roundsTxt = r.rounds ? ` · ${r.rounds} ${isAr ? 'جولات' : 'rounds'}` : '';
+        return `
+          <div class="lb-row ${i === 0 ? 'rank-1' : ''} ${isCurrent ? 'is-current' : ''}">
+            <div class="lb-rank">${medal}</div>
+            <div>
+              <div class="lb-name">${escapeHtml(r.name)} ${i === 0 ? '👑' : ''}</div>
+              <div class="lb-meta">${getCatLabel(r.cat)} · ${r.date || ''}${roundsTxt}</div>
+            </div>
+            <div class="lb-acc">${r.acc}%</div>
+            <div class="lb-score">${r.score} ${isAr ? 'نقطة' : 'pts'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ─── LEADERBOARD VIEW ───
+    function setLeaderboardMode(mode, btn) {
+      lbMode = mode;
+      document.querySelectorAll('#leaderboard .topic-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderLeaderboardView();
+    }
+
+    function renderLeaderboardView() {
+      const isAr = currentLang === 'ar';
+      document.getElementById('lb-page-title').textContent = isAr ? 'لوحة المتصدرين' : 'LEADERBOARD';
+      document.getElementById('lb-page-sub').textContent = isAr ? 'ترتيب نقاط المشاركين وعرض الفائز' : 'Participant Rankings & Top Winner';
+      document.getElementById('lb-tab-players').textContent = isAr ? '🏆 ترتيب المشاركين (أعلى نقاط)' : '🏆 Players Ranking';
+      document.getElementById('lb-tab-rounds').textContent = isAr ? '📜 جميع الجولات' : '📜 All Rounds';
+      document.getElementById('lb-clear-btn').textContent = isAr ? '🗑️ مسح السكور' : '🗑️ Clear Scores';
+
+      const winner = getTopWinner();
+      renderWinnerSpotlight('lb-winner-spotlight', winner, false);
+      const rows = lbMode === 'players' ? getRankedPlayers() : getRankedRounds();
+      renderRankingsList('lb-full-list', rows);
+    }
+
+    function showLeaderboard() {
+      AudioEngine.click();
+      renderLeaderboardView();
+      switchView('leaderboard');
+    }
+
+    function clearLeaderboard() {
+      const isAr = currentLang === 'ar';
+      if (confirm(isAr ? 'هل تريد مسح سجل نقاط جميع المشاركين؟' : 'Clear all participant scores?')) {
+        localStorage.removeItem('masaar_leaderboard');
+        localStorage.removeItem('masaar_h');
+        renderPlayerUI();
+        renderLeaderboardView();
+        showToast(isAr ? 'تم مسح السكور' : 'Leaderboard cleared');
+      }
+    }
+
+    // ─── STATS & STRENGTHS / WEAKNESSES HUB ───
+    function renderStatsView() {
+      const isAr = currentLang === 'ar';
+      document.getElementById('st-title').textContent = isAr ? 'تحليل الأداء والمواضيع' : 'MY JOURNEY';
+      document.getElementById('st-xp-lbl').textContent = isAr ? 'إجمالي الخبرة' : 'Total XP';
+      document.getElementById('st-acc-lbl').textContent = isAr ? 'الدقة الكلية' : 'Accuracy';
+      document.getElementById('st-played-lbl').textContent = isAr ? 'أسئلة مجابة' : 'Answered';
+      document.getElementById('st-sw-title').textContent = isAr ? 'تنظيم نقاط القوة والضعف حسب المواضيع' : 'Strengths & Weaknesses Analysis';
+      document.getElementById('st-cat-title').textContent = isAr ? `إتقان المواضيع الـ ${CATEGORIES.length}` : `Mastery Across ${CATEGORIES.length} Topics`;
+      document.getElementById('st-ach-title').textContent = isAr ? 'الإنجازات' : 'Achievements';
+      document.getElementById('st-reset').textContent = isAr ? 'إعادة ضبط التقدم' : 'Reset Progress';
+
+      let allC = 0, allW = 0;
+      const evaluated = [];
+      CATEGORIES.forEach(c => {
+        const s = catStats[c.id] || { c: 0, w: 0 };
+        allC += s.c; allW += s.w;
+        const total = s.c + s.w;
+        if (total > 0) evaluated.push({ ...c, total, pct: Math.round((s.c / total) * 100) });
+      });
+      const allTotal = allC + allW;
+      document.getElementById('st-xp').textContent = totalXP;
+      document.getElementById('st-acc').textContent = (allTotal ? Math.round((allC / allTotal) * 100) : 0) + '%';
+      document.getElementById('st-played').textContent = allTotal;
+
+      const strengths = evaluated.filter(x => x.pct >= 70).sort((a, b) => b.pct - a.pct);
+      const weaknesses = evaluated.filter(x => x.pct < 70).sort((a, b) => a.pct - b.pct);
+
+      const swGrid = document.getElementById('st-sw-grid');
+      swGrid.innerHTML = `
+        <div class="sw-box strengths">
+          <div class="sw-title" style="color:var(--success);">💪 ${isAr ? 'نقاط القوة (≥ 70%)' : 'Strengths (≥ 70%)'}</div>
+          ${strengths.length ? strengths.map(x => `
+            <div class="sw-item">
+              <span>${x.icon} ${isAr ? x.ar : x.en}</span>
+              <strong style="color:var(--success); font-family:var(--mono);">${x.pct}%</strong>
+            </div>
+          `).join('') : `<div style="font-size:12px;color:var(--muted);">${isAr ? 'أجب عن أسئلة المواضيع لاكتشاف نقاط قوتك!' : 'Play topics to discover your strengths!'}</div>`}
+        </div>
+        <div class="sw-box weaknesses">
+          <div class="sw-title" style="color:#f87171;">🎯 ${isAr ? 'نقاط تحتاج تطوير (< 70%)' : 'Needs Practice (< 70%)'}</div>
+          ${weaknesses.length ? weaknesses.map(x => `
+            <div class="sw-item">
+              <span>${x.icon} ${isAr ? x.ar : x.en} (${x.pct}%)</span>
+              <button class="sw-practice-btn" onclick="tryStartQuiz('${x.id}')">${isAr ? 'تدرّب' : 'Practice'}</button>
+            </div>
+          `).join('') : `<div style="font-size:12px;color:var(--muted);">${isAr ? 'لا توجد نقاط ضعف مسجلة حالياً.' : 'No weak topics recorded yet.'}</div>`}
+        </div>
+      `;
+
+      document.getElementById('stats-cat-grid').innerHTML = CATEGORIES.map(c => {
+        const s = catStats[c.id] || { c: 0, w: 0 };
+        const total = s.c + s.w;
+        const pct = total > 0 ? Math.round((s.c / total) * 100) : 0;
+        return `
+          <div class="cat-btn" style="padding:12px 8px; cursor:pointer;" onclick="tryStartQuiz('${c.id}')">
+            <div class="radial-prog" style="--p:${pct}%"><span class="radial-val">${pct}%</span></div>
+            <div style="font-size:12px;">${c.icon} ${isAr ? c.ar : c.en}</div>
+          </div>
+        `;
+      }).join('');
+
+      renderAchStrip('stats-ach-strip');
+    }
+
+    function showStats() {
+      AudioEngine.click();
+      renderStatsView();
+      switchView('stats');
+    }
+
+    // ─── REVIEW ───
+    function showReview() {
+      AudioEngine.click();
+      const isAr = currentLang === 'ar';
+      document.getElementById('rev-title').textContent = isAr ? 'مراجعة الأسئلة والإجابات' : 'JOURNEY REVIEW';
+      document.getElementById('btn-back-results').textContent = isAr ? 'رجوع للنتائج' : 'Back to Results';
+
+      const list = document.getElementById('review-list');
+      list.innerHTML = sessionQ.map((q, i) => {
+        if (q.userC === undefined) return '';
+        const statusColor = q.userC === true ? 'var(--success)' : 'var(--error)';
+        const icon = q.userC === true ? '✅' : (q.userC === 'timeout' ? '⏳' : '❌');
+        return `
+          <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; text-align:${isAr ? 'right' : 'left'};">
+            <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:var(--cream);">${i + 1}. ${q.q}</div>
+            <div style="font-size:13px; color:${statusColor}; margin-bottom:4px;">${icon} ${isAr ? 'إجابتك' : 'Your Answer'}: ${escapeHtml(q.userOpt)}</div>
+            ${q.userC !== true ? `<div style="font-size:13px; color:var(--success); margin-bottom:6px;">✨ ${isAr ? 'الإجابة الصحيحة' : 'Correct Answer'}: ${escapeHtml(q.opts[q.c])}</div>` : ''}
+            <div style="font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:6px; margin-top:6px; line-height:1.6;">${escapeHtml(q.exp)}</div>
+          </div>
+        `;
+      }).join('');
+      switchView('review');
+    }
+
+    // ─── NAVIGATION & HELPERS ───
+    function switchView(id) {
+      document.querySelector('main').scrollTop = 0;
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function returnToIntro() {
+      clearInterval(timer);
+      if (typewriterTimer) { clearTimeout(typewriterTimer); typewriterTimer = null; }
+      warpSpeed = 1;
+      applyThemeColors();
+      renderPlayerUI();
+      renderIntroCategories();
+      switchView('intro');
+    }
+
+    function updateStats() {
+      document.getElementById('score').textContent = score;
+      document.getElementById('streak').textContent = streak > 0 ? `🔥 ×${streak}` : '🔥';
+      document.documentElement.style.setProperty('--glow', `rgba(200, 146, 74, ${0.14 + streak * 0.08})`);
+      renderLevelBadge();
+    }
+
+    function resetProgress() {
+      const isAr = currentLang === 'ar';
+      if (confirm(isAr ? 'هل أنت متأكد من إعادة ضبط التقدم الشخصي والإنجازات؟' : 'Reset all personal XP, category stats, and achievements?')) {
+        localStorage.removeItem('masaar_xp');
+        localStorage.removeItem('masaar_achs');
+        localStorage.removeItem('masaar_cat_stats');
+        localStorage.removeItem('masaar_h');
+        totalXP = 0;
+        unlockedAchs = new Set();
+        loadCatStats();
+        renderLevelBadge();
+        renderIntroCategories();
+        renderStatsView();
+        showToast(isAr ? 'تمت إعادة الضبط' : 'Progress reset');
+      }
+    }
+
+    async function shareScore() {
+      const name = currentPlayer || (currentLang === 'ar' ? 'مشارك' : 'Player');
+      const text = currentLang === 'ar'
+        ? `حقق ${name} ${score} نقطة في تحدي "المسار" المعرفي! هل يمكنك التفوق عليه؟`
+        : `${name} scored ${score} points in Masaar Knowledge! Can you beat it?`;
+      if (navigator.share) {
+        try { await navigator.share({ title: 'Masaar Knowledge', text, url: window.location.href }); return; } catch {}
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast(currentLang === 'ar' ? 'تم نسخ النتيجة للمشاركة!' : 'Score copied!');
+    }
+
+    // Lifelines
+    function use5050() {
+      if (isBusy) return;
+      AudioEngine.click();
+      document.getElementById('ll-5050').disabled = true;
+      gameStats.used5050 = true;
+      const wrongBtns = Array.from(document.querySelectorAll('.option')).filter(b => b.dataset.correct !== '1');
+      shuffleArray(wrongBtns).slice(0, 2).forEach(b => b.classList.add('hidden'));
+    }
+    function useTime() {
+      if (isBusy) return;
+      AudioEngine.click();
+      document.getElementById('ll-time').disabled = true;
+      gameStats.usedTime = true;
+      timeLeft += 15;
+      totalQuestionTime = Math.max(totalQuestionTime, timeLeft);
+      syncTimerBar(timeLeft);
+      showToast(currentLang === 'ar' ? '⏳ تم تمديد الوقت +15 ثانية' : '⏳ +15 seconds added');
+    }
+    function useHint() {
+      if (isBusy) return;
+      AudioEngine.click();
+      document.getElementById('ll-hint').disabled = true;
+      gameStats.hintsUsed++;
+      showToast('💡 ' + (sessionQ[currentQIndex].hint || '...'));
+    }
+    function resetLifelines() {
+      ['ll-5050', 'll-time', 'll-hint'].forEach(id => { document.getElementById(id).disabled = false; });
+    }
+
+    function showToast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m;
+      t.classList.add('show');
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    function spawnParticles(btn) {
+      const rect = btn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 6 + 3;
+        p.style.width = size + 'px'; p.style.height = size + 'px';
+        p.style.background = Math.random() > 0.5 ? 'var(--gold)' : 'var(--gold-lt)';
+        p.style.left = cx + 'px'; p.style.top = cy + 'px';
+        p.style.setProperty('--tx', ((Math.random() - 0.5) * 160) + 'px');
+        p.style.setProperty('--ty', ((Math.random() - 0.5) * 160) + 'px');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 800);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function escapeAttr(str) {
+      return String(str ?? '').replace(/['"\\]/g, m => '\\' + m);
+    }
+
+    // ─── DEVELOPER ACCOUNT & OFFLINE QR CODE GENERATOR ───
+    const DEV_HANDLE = '@Moh_lkh32';
+    const DEV_URL = 'https://t.me/Moh_lkh32';
+
+    function generateQRMatrix(text) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      const ver = bytes.length <= 14 ? 1 : (bytes.length <= 26 ? 2 : 3);
+      const cfg = {
+        1: { size: 21, dataCW: 16, eccCW: 10, align: [] },
+        2: { size: 25, dataCW: 28, eccCW: 16, align: [6, 18] },
+        3: { size: 29, dataCW: 44, eccCW: 26, align: [6, 22] }
+      }[ver];
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      pushBits(0b0100, 4);
+      pushBits(bytes.length, 8);
+      bytes.forEach(b => pushBits(b, 8));
+      const maxBits = cfg.dataCW * 8;
+      for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const data = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let v = 0;
+        for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+        data.push(v);
+      }
+      let padToggle = 0;
+      while (data.length < cfg.dataCW) {
+        data.push(padToggle === 0 ? 0xEC : 0x11);
+        padToggle ^= 1;
+      }
+
+      const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x; EXP[i + 255] = x; LOG[x] = i;
+        x <<= 1; if (x & 0x100) x ^= 0x11d;
+      }
+      const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+      let gen = [1];
+      for (let i = 0; i < cfg.eccCW; i++) {
+        const next = new Array(gen.length + 1).fill(0);
+        const root = EXP[i];
+        for (let j = 0; j < gen.length; j++) {
+          next[j] ^= gen[j];
+          next[j + 1] ^= gfMul(gen[j], root);
+        }
+        gen = next;
+      }
+      const msg = [...data, ...new Array(cfg.eccCW).fill(0)];
+      for (let i = 0; i < data.length; i++) {
+        const coef = msg[i];
+        if (coef !== 0) for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], coef);
+      }
+      const codewords = [...data, ...msg.slice(data.length)];
+
+      const N = cfg.size;
+      const mat = Array.from({ length: N }, () => new Array(N).fill(-1));
+      const isFunc = Array.from({ length: N }, () => new Array(N).fill(0));
+      const setMod = (r, c, val) => {
+        if (r >= 0 && r < N && c >= 0 && c < N) { mat[r][c] = val ? 1 : 0; isFunc[r][c] = 1; }
+      };
+      const drawFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+          const inB = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          setMod(r0 + r, c0 + c, inB && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)));
+        }
+      };
+      drawFinder(0, 0); drawFinder(0, N - 7); drawFinder(N - 7, 0);
+      if (cfg.align.length >= 2) {
+        const ar = cfg.align[1], ac = cfg.align[1];
+        for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+          setMod(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+        }
+      }
+      for (let i = 8; i < N - 8; i++) {
+        if (!isFunc[6][i]) setMod(6, i, i % 2 === 0);
+        if (!isFunc[i][6]) setMod(i, 6, i % 2 === 0);
+      }
+      setMod(N - 8, 8, 1);
+      for (let i = 0; i < 9; i++) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
+      for (let i = N - 8; i < N; i++) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
+
+      const allBits = [];
+      codewords.forEach(cw => { for (let b = 7; b >= 0; b--) allBits.push((cw >> b) & 1); });
+      let bitIdx = 0, up = true;
+      for (let col = N - 1; col >= 1; col -= 2) {
+        if (col === 6) col = 5;
+        for (let step = 0; step < N; step++) {
+          const r = up ? (N - 1 - step) : step;
+          for (const dc of [0, -1]) {
+            const c = col + dc;
+            if (!isFunc[r][c]) mat[r][c] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+          }
+        }
+        up = !up;
+      }
+
+      const maskCond = [
+        (r, c) => (r + c) % 2 === 0,
+        (r, c) => r % 2 === 0,
+        (r, c) => c % 3 === 0,
+        (r, c) => (r + c) % 3 === 0,
+        (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+        (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+        (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+        (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+      ];
+      const getFormatBits = (maskId) => {
+        const data5 = (0b00 << 3) | maskId;
+        let rem = data5 << 10;
+        for (let i = 14; i >= 10; i--) if ((rem >> i) & 1) rem ^= (0b10100110111 << (i - 10));
+        return ((data5 << 10) | rem) ^ 0b101010000010010;
+      };
+      const applyFormat = (grid, maskId) => {
+        const fmt = getFormatBits(maskId);
+        for (let i = 0; i < 6; i++) { grid[8][i] = (fmt >> (14 - i)) & 1; grid[i][8] = (fmt >> i) & 1; }
+        grid[8][7] = (fmt >> 8) & 1; grid[8][8] = (fmt >> 7) & 1; grid[7][8] = (fmt >> 6) & 1;
+        for (let i = 0; i < 8; i++) grid[8][N - 1 - i] = (fmt >> i) & 1;
+        for (let i = 0; i < 7; i++) grid[N - 1 - i][8] = (fmt >> (14 - i)) & 1;
+      };
+      const penalty = (g) => {
+        let p = 0;
+        for (let r = 0; r < N; r++) {
+          let run = 1;
+          for (let c = 1; c < N; c++) {
+            if (g[r][c] === g[r][c - 1]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
+            else run = 1;
+          }
+        }
+        for (let c = 0; c < N; c++) {
+          let run = 1;
+          for (let r = 1; r < N; r++) {
+            if (g[r][c] === g[r - 1][c]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
+            else run = 1;
+          }
+        }
+        for (let r = 0; r < N - 1; r++) for (let c = 0; c < N - 1; c++) {
+          const s = g[r][c] + g[r + 1][c] + g[r][c + 1] + g[r + 1][c + 1];
+          if (s === 0 || s === 4) p += 3;
+        }
+        return p;
+      };
+      let bestGrid = null, bestPenalty = Infinity;
+      for (let m = 0; m < 8; m++) {
+        const g = mat.map((row, r) => row.map((v, c) => isFunc[r][c] ? v : (v ^ (maskCond[m](r, c) ? 1 : 0))));
+        applyFormat(g, m);
+        const sc = penalty(g);
+        if (sc < bestPenalty) { bestPenalty = sc; bestGrid = g; }
+      }
+      return bestGrid;
+    }
+
+    function renderDevQR() {
+      const container = document.getElementById('dev-qr-container');
+      if (!container) return;
+      const grid = generateQRMatrix(DEV_URL);
+      const N = grid.length;
+      const quiet = 2;
+      const total = N + quiet * 2;
+      let rects = `<rect width="${total}" height="${total}" fill="#ffffff"/>`;
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (grid[r][c]) {
+            rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" fill="#18120c"/>`;
+          }
+        }
+      }
+      container.innerHTML = `
+        <svg id="dev-qr-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="184" height="184" shape-rendering="crispEdges">
+          ${rects}
+        </svg>
+        <div class="qr-caption">t.me/Moh_lkh32</div>
+      `;
+    }
+
+    function updateDevModalLanguage() {
+      const isAr = currentLang === 'ar';
+      const f = document.getElementById('intro-dev-footer');
+      if (f) f.textContent = isAr ? `تطوير: ${DEV_HANDLE} · نادي كسال ميديا` : `Dev: ${DEV_HANDLE} · Kassal Media Club`;
+      const headerBtn = document.getElementById('dev-header-btn');
+      if (headerBtn) headerBtn.title = isAr ? `المطور ${DEV_HANDLE}` : `Developer ${DEV_HANDLE}`;
+      const t = document.getElementById('dev-modal-title');
+      if (t) {
+        t.textContent = isAr ? 'حساب المطور' : 'Developer Account';
+        document.getElementById('dev-modal-club').textContent = isAr ? 'نادي كسال ميديا · Kassal Media Club' : 'Kassal Media Club · نادي كسال ميديا';
+        document.getElementById('dev-qr-hint').textContent = isAr ? `امسح رمز الـ QR للانتقال مباشرة إلى حساب تيليجرام ${DEV_HANDLE}` : `Scan QR to open Telegram directly: ${DEV_URL}`;
+        document.getElementById('dev-open-btn').textContent = isAr ? '✈️ فتح الحساب مباشرة' : '✈️ Open Telegram';
+        document.getElementById('dev-copy-btn').textContent = isAr ? '📋 نسخ اليوزر' : '📋 Copy Handle';
+        document.getElementById('dev-dl-btn').textContent = isAr ? '⬇️ حفظ الـ QR' : '⬇️ Save QR';
+        document.getElementById('dev-close-btn').textContent = isAr ? 'إغلاق' : 'Close';
+      }
+    }
+
+    function openDevModal() {
+      AudioEngine.click();
+      updateDevModalLanguage();
+      renderDevQR();
+      document.getElementById('dev-modal').classList.add('open');
+    }
+
+    function closeDevModal() {
+      document.getElementById('dev-modal').classList.remove('open');
+    }
+
+    function copyDevHandle() {
+      AudioEngine.click();
+      if (navigator.clipboard) navigator.clipboard.writeText(DEV_HANDLE).catch(() => {});
+      showToast(currentLang === 'ar' ? `تم نسخ اليوزر ${DEV_HANDLE}` : `Copied ${DEV_HANDLE}`);
+    }
+
+    function downloadDevQR() {
+      AudioEngine.click();
+      const svg = document.getElementById('dev-qr-svg');
+      if (!svg) return;
+      const xml = new XMLSerializer().serializeToString(svg);
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = 400; c.height = 440;
+        const g = c.getContext('2d');
+        g.fillStyle = '#ffffff';
+        g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 20, 15, 360, 360);
+        g.fillStyle = '#18120c';
+        g.font = 'bold 24px monospace';
+        g.textAlign = 'center';
+        g.fillText(DEV_HANDLE, 200, 405);
+        const a = document.createElement('a');
+        a.download = 'Moh_lkh32-QR.png';
+        a.href = c.toDataURL('image/png');
+        a.click();
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    }
+
+    // Keyboard shortcuts during gameplay
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('dev-modal').classList.contains('open')) {
+        if (e.key === 'Escape') closeDevModal();
+        return;
+      }
+      if (document.getElementById('name-modal').classList.contains('open')) {
+        if (e.key === 'Escape') closeNameModal();
+        return;
+      }
+      if (!document.getElementById('game').classList.contains('active')) return;
+      if (!isBusy && ['1', '2', '3', '4'].includes(e.key)) {
+        const opts = document.querySelectorAll('.option:not(.hidden)');
+        const target = document.querySelectorAll('.option')[parseInt(e.key, 10) - 1];
+        if (target && !target.classList.contains('hidden') && !target.disabled) target.click();
+      } else if (isBusy && e.key === 'Enter' && document.getElementById('feedback').style.display === 'block') {
+        goNext();
+      }
+    });
+
+    // PWA
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault(); deferredPrompt = e;
+      document.getElementById('install-btn').style.display = 'inline-flex';
+    });
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') document.getElementById('install-btn').style.display = 'none';
+      deferredPrompt = null;
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
