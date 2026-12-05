@@ -797,7 +797,7 @@
       .cat-buttons, .stats-cat-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
-    /* ─── SPLASH SCREEN (MOUNT KASSAL & MASAAR PATH) ─── */
+    /* ─── SPLASH SCREEN (MOUNT KSEL & MASAAR PATH) ─── */
     body.splash-active header,
     body.splash-active main,
     body.splash-active .mobile-nav {
@@ -998,8 +998,8 @@
     <button type="button" class="splash-skip" id="splash-skip-btn" onclick="hideSplash(true)">تخطي ✕</button>
     <div class="splash-stage">
       <div class="splash-club-row">
-        <img src="kassal-logo.png" alt="نادي كسال ميديا" class="splash-logo" />
-        <div class="splash-club-name" id="splash-club-name">نادي كسال ميديا · KASSAL MEDIA CLUB</div>
+        <img src="ksel-logo.png" alt="نادي كسال ميديا" class="splash-logo" />
+        <div class="splash-club-name" id="splash-club-name">نادي كسال ميديا · KSEL MEDIA CLUB</div>
       </div>
 
       <svg class="splash-scene-svg" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1030,7 +1030,7 @@
         <!-- Summit Dawn Halo -->
         <circle cx="180" cy="54" r="76" fill="url(#summitGlow)"/>
 
-        <!-- Mount Kassal Silhouette & Golden Ridges -->
+        <!-- Mount Ksel Silhouette & Golden Ridges -->
         <path d="M 28 128 L 106 72 L 136 94 L 180 28 L 222 86 L 252 64 L 332 128 Z" fill="url(#mountGrad)"/>
         <path d="M 28 128 L 106 72 L 136 94 L 180 28 L 222 86 L 252 64 L 332 128" fill="none" stroke="rgba(232,185,110,0.65)" stroke-width="2" stroke-linejoin="round"/>
         <path d="M 180 28 L 172 68 L 194 94" fill="none" stroke="rgba(232,185,110,0.28)" stroke-width="1.3" stroke-linecap="round"/>
@@ -1039,7 +1039,7 @@
         <path d="M 180 184 C 115 170, 118 150, 198 136 C 254 126, 232 104, 166 94 C 128 88, 162 56, 180 31"
               fill="none" stroke="rgba(200,146,74,0.2)" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
 
-        <!-- Animated Path Climbing Toward Mount Kassal -->
+        <!-- Animated Path Climbing Toward Mount Ksel -->
         <path class="splash-path-draw"
               d="M 180 184 C 115 170, 118 150, 198 136 C 254 126, 232 104, 166 94 C 128 88, 162 56, 180 31"
               fill="none" stroke="url(#pathGold)" stroke-width="3.2" stroke-linecap="round" filter="url(#softGlow)"/>
@@ -1077,7 +1077,7 @@
 
   <header>
     <div class="brand-wrap" onclick="returnToIntro()">
-      <img src="kassal-logo.png" alt="Kassal Media Club" class="header-club-logo" />
+      <img src="ksel-logo.png" alt="Ksel Media Club" class="header-club-logo" />
       <div class="brand-titles">
         <div class="logo"><span class="logo-en-part">Masaar · </span><span class="arabic">المسار</span></div>
         <div class="club-header-sub" data-i18n="club-name">نادي كسال ميديا</div>
@@ -1121,7 +1121,7 @@
       <div class="intro-content">
         <div class="intro-club-hero">
           <div class="intro-club-logo-wrap">
-            <img src="kassal-logo.png" alt="نادي كسال ميديا - Kassal Media Club" class="intro-club-logo" />
+            <img src="ksel-logo.png" alt="نادي كسال ميديا - Ksel Media Club" class="intro-club-logo" />
           </div>
           <div class="intro-club-badge">⛰️ <span data-i18n="club-name">نادي كسال ميديا</span></div>
         </div>
@@ -1372,9 +1372,9 @@
   <!-- DEVELOPER MODAL -->
   <div class="modal-backdrop" id="dev-modal" onclick="if(event.target===this) closeDevModal();">
     <div class="modal-box" style="max-width: 420px;">
-      <img src="kassal-logo.png" alt="Kassal Media Club" style="height: 54px; width: auto; margin-bottom: 8px; filter: drop-shadow(0 2px 10px rgba(200,146,74,0.3));" />
+      <img src="ksel-logo.png" alt="Ksel Media Club" style="height: 54px; width: auto; margin-bottom: 8px; filter: drop-shadow(0 2px 10px rgba(200,146,74,0.3));" />
       <h3 style="font-size: 20px; color: var(--gold-lt); margin-bottom: 4px;" id="dev-modal-title">حساب المطور</h3>
-      <p style="font-size: 13px; color: var(--muted); margin-bottom: 8px;" id="dev-modal-club">نادي كسال ميديا · Kassal Media Club</p>
+      <p style="font-size: 13px; color: var(--muted); margin-bottom: 8px;" id="dev-modal-club">نادي كسال ميديا · Ksel Media Club</p>
 
       <a class="dev-handle-pill" id="dev-handle-link" href="https://t.me/Moh_lkh32" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
         <span>✈️</span>
@@ -1446,7 +1446,7 @@
       },
       en: {
         'hi-score': 'Top Score', score: 'Score', title: 'MASAAR KNOWLEDGE', subtitle: 'Ultimate Knowledge Arena',
-        'club-name': 'Kassal Media Club', 'dev-btn': 'Dev',
+        'club-name': 'Ksel Media Club', 'dev-btn': 'Dev',
         'mnav-home': 'Home', 'mnav-ranks': 'Ranks', 'mnav-stats': 'Stats',
         install: 'Install App', back: 'Back to Home', retry: 'New Challenge', share: 'Share',
         daily: 'Daily Challenge', marathon: 'Endless Marathon', 'res-title': 'Quest Complete',
@@ -2917,13 +2917,13 @@
     function updateDevModalLanguage() {
       const isAr = currentLang === 'ar';
       const f = document.getElementById('intro-dev-footer');
-      if (f) f.textContent = isAr ? `تطوير: ${DEV_HANDLE} · نادي كسال ميديا` : `Dev: ${DEV_HANDLE} · Kassal Media Club`;
+      if (f) f.textContent = isAr ? `تطوير: ${DEV_HANDLE} · نادي كسال ميديا` : `Dev: ${DEV_HANDLE} · Ksel Media Club`;
       const headerBtn = document.getElementById('dev-header-btn');
       if (headerBtn) headerBtn.title = isAr ? `المطور ${DEV_HANDLE}` : `Developer ${DEV_HANDLE}`;
       const t = document.getElementById('dev-modal-title');
       if (t) {
         t.textContent = isAr ? 'حساب المطور' : 'Developer Account';
-        document.getElementById('dev-modal-club').textContent = isAr ? 'نادي كسال ميديا · Kassal Media Club' : 'Kassal Media Club · نادي كسال ميديا';
+        document.getElementById('dev-modal-club').textContent = isAr ? 'نادي كسال ميديا · Ksel Media Club' : 'Ksel Media Club · نادي كسال ميديا';
         document.getElementById('dev-qr-hint').textContent = isAr ? `امسح رمز الـ QR للانتقال مباشرة إلى حساب تيليجرام ${DEV_HANDLE}` : `Scan QR to open Telegram directly: ${DEV_URL}`;
         document.getElementById('dev-open-btn').textContent = isAr ? '✈️ فتح الحساب مباشرة' : '✈️ Open Telegram';
         document.getElementById('dev-copy-btn').textContent = isAr ? '📋 نسخ اليوزر' : '📋 Copy Handle';
@@ -3018,8 +3018,8 @@
       const skip = document.getElementById('splash-skip-btn');
       if (!skip) return;
       skip.textContent = isAr ? 'تخطي ✕' : 'Skip ✕';
-      document.getElementById('splash-club-name').textContent = isAr ? 'نادي كسال ميديا · KASSAL MEDIA CLUB' : 'Kassal Media Club · نادي كسال ميديا';
-      document.getElementById('splash-connector').textContent = isAr ? '⛰️ مسار المعرفة نحو جبل كسال' : '⛰️ The Path Toward Mount Kassal';
+      document.getElementById('splash-club-name').textContent = isAr ? 'نادي كسال ميديا · KSEL MEDIA CLUB' : 'Ksel Media Club · نادي كسال ميديا';
+      document.getElementById('splash-connector').textContent = isAr ? '⛰️ مسار المعرفة نحو جبل كسال' : '⛰️ The Path Toward Mount Ksel';
       document.getElementById('splash-title').textContent = isAr ? 'المسار · MASAAR' : 'MASAAR · المسار';
       document.getElementById('splash-tagline').textContent = isAr ? 'ثبات الجبل · رحلتك نحو قمة المعرفة' : 'Steadfast as the Mountain · Path to the Summit';
     }

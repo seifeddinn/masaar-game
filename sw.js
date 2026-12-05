@@ -1,10 +1,10 @@
-const CACHE_NAME = 'masaar-v16';
+const CACHE_NAME = 'masaar-v17';
 const ASSETS = [
   'index.html',
   'questions.json',
   'questions.js',
   'manifest.json',
-  'kassal-logo.png',
+  'ksel-logo.png',
   'icon-192.png',
   'icon-512.png'
 ];
